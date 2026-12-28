@@ -1,0 +1,24 @@
+sector_code,sector,official_section_name
+?,Not stated,Not stated or dormant code
+A,Agriculture,"Agriculture, forestry and fishing"
+B,Mining,Mining and quarrying
+C,Manufacturing,Manufacturing
+D,Energy,"Electricity, gas and steam"
+E,Water and waste,"Water supply, sewerage and waste"
+F,Construction,Construction
+G,Wholesale and retail,Wholesale and retail trade
+H,Transport and storage,Transportation and storage
+I,Hospitality,Accommodation and food service
+J,Information and communication,Information and communication
+K,Finance and insurance,Financial and insurance
+L,Real estate,Real estate
+M,Professional services,"Professional, scientific and technical"
+N,Business support,Administrative and support services
+O,Public administration,Public administration
+P,Education,Education
+Q,Health and social work,Health and social work
+R,Arts and recreation,"Arts, entertainment and recreation"
+S,Other services,Other services
+T,Households,Households as employers
+U,Extraterritorial,Extraterritorial bodies
+Other,Small segments combined,Segments with fewer than 30 test failures

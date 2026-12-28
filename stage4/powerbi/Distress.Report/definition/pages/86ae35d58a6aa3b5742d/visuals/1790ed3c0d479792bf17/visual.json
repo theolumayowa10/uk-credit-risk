@@ -1,0 +1,236 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "1790ed3c0d479792bf17",
+  "position": {
+    "x": 982,
+    "y": 658,
+    "z": 24000,
+    "height": 334,
+    "width": 420,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Share of Failures Avoided"
+                }
+              },
+              "queryRef": "Key Measures.Share of Failures Avoided",
+              "nativeQueryRef": "Share of Failures Avoided"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 15,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#18181b\",\n        \"text\": {\n          \"expr\": \"''Failures avoided''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 31,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#18181b\",\n        \"text\": {\n          \"expr\": \"format(datum[''Share of Failures Avoided''], ''.0%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 70\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"calculate\": \"sequence(0, 100)\",\n          \"as\": \"i\"\n        },\n        {\n          \"flatten\": [\n            \"i\"\n          ]\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 200,\n        \"opacity\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"168 + (datum.i % 10) * 24\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"290 - floor(datum.i / 10) * 24\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"datum.i < round(100 * datum[''Share of Failures Avoided''])\",\n              \"value\": \"#1f9a52\"\n            }\n          ],\n          \"value\": \"#e6e6ea\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 60,\n        \"opacity\": 1,\n        \"color\": \"#1f9a52\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 27\n        },\n        \"y\": {\n          \"value\": 248\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Avoided''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 40\n        },\n        \"y\": {\n          \"value\": 248\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 60,\n        \"opacity\": 1,\n        \"color\": \"#cfcfd5\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 27\n        },\n        \"y\": {\n          \"value\": 276\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Missed''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 40\n        },\n        \"y\": {\n          \"value\": 276\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#18181b\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Of every 100 failures, how many the cut-off avoids.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

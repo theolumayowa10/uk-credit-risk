@@ -1,0 +1,6 @@
+accounts_band,accounts_type,sort_order
+micro,Micro accounts,1
+small,Small-company accounts,2
+larger,Larger accounts,3
+other,Type not listed,4
+mixed,Mixed,5

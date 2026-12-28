@@ -1,0 +1,20 @@
+# Raw filings, databases and anything that lists real companies stay out of the repository
+*.duckdb
+*.db
+*.db.gz
+*.tar
+*.tar.gz
+*.tgz
+**/raw/
+**/sealed/
+test_result_risks.csv
+*_draw_log.csv
+dissolved_frame.csv
+accounts_download_manifest.csv
+accounts_presence_extract.csv
+trial_*.csv
+repeat_failed.csv
+repeat_survivors.csv
+.env
+__pycache__/
+.DS_Store

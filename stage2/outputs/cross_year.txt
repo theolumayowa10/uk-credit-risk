@@ -1,0 +1,4 @@
+current_assets: 20627 pairs, 93.6% equal, 0.00% equal but opposite sign
+working_capital: 20553 pairs, 90.0% equal, 0.00% equal but opposite sign
+net_assets: 21311 pairs, 94.5% equal, 0.65% equal but opposite sign
+total_assets: 20627 pairs, 92.1% equal, 0.00% equal but opposite sign

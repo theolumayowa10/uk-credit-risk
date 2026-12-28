@@ -1,0 +1,6 @@
+test_order,test,measure_name,estimate,low,high,needed,held,result_text
+1,A. Ranks well,AUC,0.832065115,0.8188291534,0.8440811077,Lower end at least 0.70,Yes,0.832 (0.819 to 0.844)
+2,B. Accounts add value,AUC gain over no-accounts benchmark,0.1537833609,0.1389173732,0.1694395384,Lower end above 0.02,Yes,0.154 (0.139 to 0.169)
+3,C. Risks are believable,Observed over predicted failures,0.9970351223,0.9468842949,1.048907106,0.80 to 1.25,Yes,1.00 (0.95 to 1.05)
+4,C. Risks are believable,Calibration slope,1.030840843,0.9734765101,1.093423832,0.80 to 1.20,Yes,1.03 (0.97 to 1.09)
+5,D. Saves money,"Saving per £100,000 lent (£)",70.79755957,50.60181783,89.59255671,Lower end above 0,Yes,£71 (£51 to £90)

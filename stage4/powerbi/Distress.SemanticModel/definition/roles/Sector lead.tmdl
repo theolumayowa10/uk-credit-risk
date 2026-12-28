@@ -1,0 +1,12 @@
+/// Sees only the sectors listed against their sign-in address in Sector Access.
+role 'Sector lead'
+	modelPermission: read
+
+	tablePermission Sector =
+			Sector[Sector Code]
+			    IN CALCULATETABLE (
+			        VALUES ( 'Sector Access'[Sector Code] ),
+			        'Sector Access'[User Email] = USERPRINCIPALNAME ()
+			    )
+
+	tablePermission 'Sector Access' = 'Sector Access'[User Email] = USERPRINCIPALNAME ()

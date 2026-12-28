@@ -1,0 +1,376 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "88b2eed2c4f90f952d22",
+  "position": {
+    "x": 114,
+    "y": 158,
+    "z": 19000,
+    "height": 116,
+    "width": 1288,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Companies"
+                }
+              },
+              "queryRef": "Key Measures.Companies",
+              "nativeQueryRef": "Companies"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Share Scored"
+                }
+              },
+              "queryRef": "Key Measures.Share Scored",
+              "nativeQueryRef": "Share Scored"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Observed Failure Rate"
+                }
+              },
+              "queryRef": "Key Measures.Observed Failure Rate",
+              "nativeQueryRef": "Observed Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Predicted Failure Rate"
+                }
+              },
+              "queryRef": "Key Measures.Predicted Failure Rate",
+              "nativeQueryRef": "Predicted Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Model Share at 10%"
+                }
+              },
+              "queryRef": "Key Measures.Model Share at 10%",
+              "nativeQueryRef": "Model Share at 10%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Benchmark Share at 10%"
+                }
+              },
+              "queryRef": "Key Measures.Benchmark Share at 10%",
+              "nativeQueryRef": "Benchmark Share at 10%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Tested AUC"
+                }
+              },
+              "queryRef": "Key Measures.Tested AUC",
+              "nativeQueryRef": "Tested AUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Tested AUC Gain"
+                }
+              },
+              "queryRef": "Key Measures.Tested AUC Gain",
+              "nativeQueryRef": "Tested AUC Gain"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Tested Saving"
+                }
+              },
+              "queryRef": "Key Measures.Tested Saving",
+              "nativeQueryRef": "Tested Saving"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Tested Saving Low"
+                }
+              },
+              "queryRef": "Key Measures.Tested Saving Low",
+              "nativeQueryRef": "Tested Saving Low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Tested Saving High"
+                }
+              },
+              "queryRef": "Key Measures.Tested Saving High",
+              "nativeQueryRef": "Tested Saving High"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Companies scored''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 20\n        },\n        \"y\": {\n          \"value\": 27\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 29,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Companies''] / 1e6, ''.2f'') + ''m''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 20\n        },\n        \"y\": {\n          \"value\": 59\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#4cc684\",\n        \"text\": {\n          \"expr\": \"format(datum[''Share Scored''], ''.0%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 20\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''of scope''\"\n        },\n        \"dx\": {\n          \"expr\": \"12.4 * (0.56 * length(format(datum[''Share Scored''], ''.0%'')) - 0.26 * length(replace(format(datum[''Share Scored''], ''.0%''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(format(datum[''Share Scored''], ''.0%''), /[^A-Zmw%£+]/g, '''')))\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 26\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"arc\",\n        \"innerRadius\": 17,\n        \"outerRadius\": 23,\n        \"color\": \"#323238\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 200\n        },\n        \"y\": {\n          \"value\": 64\n        },\n        \"theta\": {\n          \"value\": 0\n        },\n        \"theta2\": {\n          \"value\": 6.283185\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"arc\",\n        \"innerRadius\": 17,\n        \"outerRadius\": 23,\n        \"color\": \"#f3f3f6\",\n        \"cornerRadius\": 3\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 200\n        },\n        \"y\": {\n          \"value\": 64\n        },\n        \"theta\": {\n          \"value\": 0\n        },\n        \"theta2\": {\n          \"value\": {\n            \"expr\": \"6.283185 * clamp(datum[''Share Scored''], 0.001, 1)\"\n          }\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Failed within a year''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 280\n        },\n        \"y\": {\n          \"value\": 27\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 29,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Observed Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 280\n        },\n        \"y\": {\n          \"value\": 59\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#4cc684\",\n        \"text\": {\n          \"expr\": \"format(datum[''Predicted Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 280\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''predicted''\"\n        },\n        \"dx\": {\n          \"expr\": \"12.4 * (0.56 * length(format(datum[''Predicted Failure Rate''], ''.2%'')) - 0.26 * length(replace(format(datum[''Predicted Failure Rate''], ''.2%''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(format(datum[''Predicted Failure Rate''], ''.2%''), /[^A-Zmw%£+]/g, '''')))\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 286\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 4,\n        \"color\": \"#4c4c54\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"460 - 17\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"64 + 23 - 46 * (datum[''Predicted Failure Rate'']) / max(datum[''Predicted Failure Rate''], datum[''Observed Failure Rate''], 1e-9)\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"460 - 4\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"64 + 23\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 4,\n        \"color\": \"#f3f3f6\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"460 + 4\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"64 + 23 - 46 * (datum[''Observed Failure Rate'']) / max(datum[''Predicted Failure Rate''], datum[''Observed Failure Rate''], 1e-9)\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"460 + 17\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"64 + 23\"\n          }\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Failures in riskiest 10%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 540\n        },\n        \"y\": {\n          \"value\": 27\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 29,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Model Share at 10%''], ''.0%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 540\n        },\n        \"y\": {\n          \"value\": 59\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#4cc684\",\n        \"text\": {\n          \"expr\": \"''+'' + format(100 * (datum[''Model Share at 10%''] - datum[''Benchmark Share at 10%'']), ''.0f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 540\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''points''\"\n        },\n        \"dx\": {\n          \"expr\": \"12.4 * (0.56 * length(''+'' + format(100 * (datum[''Model Share at 10%''] - datum[''Benchmark Share at 10%'']), ''.0f'')) - 0.26 * length(replace(''+'' + format(100 * (datum[''Model Share at 10%''] - datum[''Benchmark Share at 10%'']), ''.0f''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''+'' + format(100 * (datum[''Model Share at 10%''] - datum[''Benchmark Share at 10%'']), ''.0f''), /[^A-Zmw%£+]/g, '''')))\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 546\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"arc\",\n        \"innerRadius\": 17,\n        \"outerRadius\": 23,\n        \"color\": \"#323238\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 720\n        },\n        \"y\": {\n          \"value\": 64\n        },\n        \"theta\": {\n          \"value\": 0\n        },\n        \"theta2\": {\n          \"value\": 6.283185\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"arc\",\n        \"innerRadius\": 17,\n        \"outerRadius\": 23,\n        \"color\": \"#2fb768\",\n        \"cornerRadius\": 3\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 720\n        },\n        \"y\": {\n          \"value\": 64\n        },\n        \"theta\": {\n          \"value\": 0\n        },\n        \"theta2\": {\n          \"value\": {\n            \"expr\": \"6.283185 * clamp(datum[''Model Share at 10%''], 0.001, 1)\"\n          }\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Ranking score (AUC)''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 800\n        },\n        \"y\": {\n          \"value\": 27\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 29,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Tested AUC''], ''.3f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 800\n        },\n        \"y\": {\n          \"value\": 59\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#4cc684\",\n        \"text\": {\n          \"expr\": \"''+'' + format(datum[''Tested AUC Gain''], ''.3f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 800\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''gain''\"\n        },\n        \"dx\": {\n          \"expr\": \"12.4 * (0.56 * length(''+'' + format(datum[''Tested AUC Gain''], ''.3f'')) - 0.26 * length(replace(''+'' + format(datum[''Tested AUC Gain''], ''.3f''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''+'' + format(datum[''Tested AUC Gain''], ''.3f''), /[^A-Zmw%£+]/g, '''')))\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 806\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 4,\n        \"color\": \"#4c4c54\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"980 - 17\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"64 + 23 - 46 * (datum[''Tested AUC''] - datum[''Tested AUC Gain'']) / max(datum[''Tested AUC''] - datum[''Tested AUC Gain''], datum[''Tested AUC''], 1e-9)\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"980 - 4\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"64 + 23\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 4,\n        \"color\": \"#f3f3f6\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"980 + 4\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"64 + 23 - 46 * (datum[''Tested AUC'']) / max(datum[''Tested AUC''] - datum[''Tested AUC Gain''], datum[''Tested AUC''], 1e-9)\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"980 + 17\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"64 + 23\"\n          }\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Saving per £100k''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 1060\n        },\n        \"y\": {\n          \"value\": 27\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 29,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"''£'' + format(datum[''Tested Saving''], ''.0f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 1060\n        },\n        \"y\": {\n          \"value\": 59\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#4cc684\",\n        \"text\": {\n          \"expr\": \"''£'' + format(datum[''Tested Saving Low''], ''.0f'') + '' to £'' + format(datum[''Tested Saving High''], ''.0f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 1060\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''''\"\n        },\n        \"dx\": {\n          \"expr\": \"12.4 * (0.56 * length(''£'' + format(datum[''Tested Saving Low''], ''.0f'') + '' to £'' + format(datum[''Tested Saving High''], ''.0f'')) - 0.26 * length(replace(''£'' + format(datum[''Tested Saving Low''], ''.0f'') + '' to £'' + format(datum[''Tested Saving High''], ''.0f''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''£'' + format(datum[''Tested Saving Low''], ''.0f'') + '' to £'' + format(datum[''Tested Saving High''], ''.0f''), /[^A-Zmw%£+]/g, '''')))\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 1066\n        },\n        \"y\": {\n          \"value\": 91\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#323238\",\n        \"strokeWidth\": 6,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"1232 - 32\"\n          }\n        },\n        \"y\": {\n          \"value\": 64\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"1232 + 32\"\n          }\n        },\n        \"y2\": {\n          \"value\": 64\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#245c3c\",\n        \"strokeWidth\": 6,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"1232 - 32 + 64 * clamp(datum[''Tested Saving Low''] / 110, 0, 1)\"\n          }\n        },\n        \"y\": {\n          \"value\": 64\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"1232 - 32 + 64 * clamp(datum[''Tested Saving High''] / 110, 0, 1)\"\n          }\n        },\n        \"y2\": {\n          \"value\": 64\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 90,\n        \"opacity\": 1,\n        \"fill\": \"#1d1d21\",\n        \"stroke\": \"#2fb768\",\n        \"strokeWidth\": 2.6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"1232 - 32 + 64 * clamp(datum[''Tested Saving''] / 110, 0, 1)\"\n          }\n        },\n        \"y\": {\n          \"value\": 64\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#f3f3f6\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Companies scored, failure rate, failures in the riskiest 10%, ranking score and saving per £100,000'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

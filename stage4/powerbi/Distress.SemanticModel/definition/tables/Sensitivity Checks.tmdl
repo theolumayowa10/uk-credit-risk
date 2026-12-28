@@ -1,0 +1,74 @@
+/// Pre-registered checks, plus one added before the test year was opened. Portfolio level only.
+table 'Sensitivity Checks'
+
+	/// Sort order.
+	column 'Check Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Check Order
+
+	/// What was changed.
+	column Check
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: 'Check Order'
+
+	/// Ranking quality.
+	column AUC
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: AUC
+
+	/// Lower end of the 95% interval.
+	column 'AUC Low'
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: AUC Low
+
+	/// Upper end of the 95% interval.
+	column 'AUC High'
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: AUC High
+
+	/// Saving against lending to everyone. Blank where the check distorts it.
+	column Saving
+		dataType: double
+		formatString: £#,##0;-£#,##0
+		summarizeBy: none
+		sourceColumn: Saving
+
+	/// Lower end of the 95% interval.
+	column 'Saving Low'
+		dataType: double
+		formatString: £#,##0;-£#,##0
+		summarizeBy: none
+		sourceColumn: Saving Low
+
+	/// Upper end of the 95% interval.
+	column 'Saving High'
+		dataType: double
+		formatString: £#,##0;-£#,##0
+		summarizeBy: none
+		sourceColumn: Saving High
+
+	partition 'Sensitivity Checks' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "bVHNjtwgDL7nKTi2kheBjW38DpV63OMKZdidaGeT2YRp1bcvSVY9FYHgE2B/P+O1ju8vy3qpK4zHeS4fFcpj3NfLbfl97Nfp7Qpb+TXNb1/bcfV13G+HCM9Tuy6P5tZabq5urbQKwWeUIDkp8w5iYDVhkx2QZsIY0CBHn1UtkAKbT0i5v1KIIfVXJhbTgPBzvv1x4/JxL/NUNzcvzU2za2uZ5p3XXj1SnyFYB5qZWUzFzlZklPoACl4SKSZO8BQ9R7Wccyck6EMQFkYb6J+Yra3Te31aXl+3o04gy73sKUb754RZd5AiYedJh5iULUQkBM5eUzQk2tWgT6ZKOiR4rt20trmx3O/14kpzZp7b1d3rOta5TbfDPMJOKcaznaFIlhiPdqRCmEhAu1br9horJPMqAREFbNcZAkca+D/dYgjuW7lcOjpy/35ERZpQ9CupKDGHUxyxUOqWRQAYBH5Mn4/pUtq0zG7pqZxMZfcjn5+zIpnxSTV1VzpDA04+2FEXgcizBuyOMih1Ccl65DT8BQ=="
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"check_order", "check_name", "auc", "auc_low", "auc_high", "saving", "saving_low", "saving_high"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"check_order", Int64.Type}, {"check_name", type text}, {"auc", type number}, {"auc_low", type number}, {"auc_high", type number}, {"saving", type number}, {"saving_low", type number}, {"saving_high", type number}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"check_order", "Check Order"}, {"check_name", "Check"}, {"auc", "AUC"}, {"auc_low", "AUC Low"}, {"auc_high", "AUC High"}, {"saving", "Saving"}, {"saving_low", "Saving Low"}, {"saving_high", "Saving High"}})
+				in
+				    Named

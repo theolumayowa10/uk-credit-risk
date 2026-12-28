@@ -1,0 +1,142 @@
+check,sql_from_csv,stage3_result,match
+"Observed over Predicted",0.99703512,0.99703512,yes
+"Share of Failures in Riskiest 10%",0.53696415,0.53696415,yes
+"Share Declined",0.04362842,0.04362842,yes
+"Share of Failures Avoided",0.31982028,0.31982028,yes
+"Cost with Model",521.88316036,521.88316037,yes
+"Cost with Benchmark",592.68071993,592.68071994,yes
+"Cost of Lending to All",592.68071993,592.68071994,yes
+"Saving per £100k",70.79755957,70.79755957,yes
+"Saving vs Benchmark per £100k",70.79755957,70.79755957,yes
+"Good Borrowers Declined per Failure Avoided",19.71501103,19.71501103,yes
+"Tested Saving",70.79755957,70.79755957,yes
+"Model Share at 10%",0.53696415,0.53696415,yes
+"Sampled Companies",8667.00000000,8667.00000000,yes
+"Sampled Failures",1850.00000000,1850.00000000,yes
+"loss 40%, margin 1.50%: Saving per £100k",25.31476678,25.31476678,yes
+"loss 40%, margin 1.50%: Share Declined",0.03387747,0.03387747,yes
+"loss 40%, margin 1.50%: Saving vs Benchmark",25.31476678,25.31476678,yes
+"loss 40%, margin 2.86%: Saving per £100k",7.32912662,7.32912662,yes
+"loss 40%, margin 2.86%: Share Declined",0.00917415,0.00917415,yes
+"loss 40%, margin 2.86%: Saving vs Benchmark",7.32912662,7.32912662,yes
+"loss 40%, margin 5.00%: Saving per £100k",2.72783618,2.72783618,yes
+"loss 40%, margin 5.00%: Share Declined",0.00116897,0.00116897,yes
+"loss 40%, margin 5.00%: Saving vs Benchmark",2.72783618,2.72783618,yes
+"loss 60%, margin 1.50%: Saving per £100k",74.97533604,74.97533604,yes
+"loss 60%, margin 1.50%: Share Declined",0.05681079,0.05681079,yes
+"loss 60%, margin 1.50%: Saving vs Benchmark",77.97029387,77.97029387,yes
+"loss 60%, margin 2.86%: Saving per £100k",31.48714012,31.48714012,yes
+"loss 60%, margin 2.86%: Share Declined",0.02101398,0.02101398,yes
+"loss 60%, margin 2.86%: Saving vs Benchmark",31.48714012,31.48714012,yes
+"loss 60%, margin 5.00%: Saving per £100k",9.62911299,9.62911299,yes
+"loss 60%, margin 5.00%: Share Declined",0.00559555,0.00559555,yes
+"loss 60%, margin 5.00%: Saving vs Benchmark",9.62911299,9.62911299,yes
+"loss 75%, margin 1.50%: Saving per £100k",126.25459141,126.25459142,yes
+"loss 75%, margin 1.50%: Share Declined",0.07422070,0.07422070,yes
+"loss 75%, margin 1.50%: Saving vs Benchmark",137.33707043,137.33707043,yes
+"loss 75%, margin 2.86%: Saving per £100k",46.24812430,46.24812430,yes
+"loss 75%, margin 2.86%: Share Declined",0.03290646,0.03290646,yes
+"loss 75%, margin 2.86%: Saving vs Benchmark",46.24812430,46.24812430,yes
+"loss 75%, margin 5.00%: Saving per £100k",23.44829814,23.44829815,yes
+"loss 75%, margin 5.00%: Share Declined",0.01004264,0.01004264,yes
+"loss 75%, margin 5.00%: Saving vs Benchmark",23.44829814,23.44829815,yes
+"loss 90%, margin 1.50%: Saving per £100k",174.05939323,174.05939323,yes
+"loss 90%, margin 1.50%: Share Declined",0.09105408,0.09105408,yes
+"loss 90%, margin 1.50%: Saving vs Benchmark",173.85387335,173.85387335,yes
+"loss 90%, margin 2.86%: Saving per £100k",70.79755957,70.79755957,yes
+"loss 90%, margin 2.86%: Share Declined",0.04362842,0.04362842,yes
+"loss 90%, margin 2.86%: Saving vs Benchmark",70.79755957,70.79755957,yes
+"loss 90%, margin 5.00%: Saving per £100k",35.90939156,35.90939156,yes
+"loss 90%, margin 5.00%: Share Declined",0.01601020,0.01601020,yes
+"loss 90%, margin 5.00%: Saving vs Benchmark",35.90939156,35.90939156,yes
+"loss 100%, margin 1.50%: Saving per £100k",206.98476546,206.98476547,yes
+"loss 100%, margin 1.50%: Share Declined",0.10343419,0.10343419,yes
+"loss 100%, margin 1.50%: Saving vs Benchmark",198.10073767,198.10073767,yes
+"loss 100%, margin 2.86%: Saving per £100k",98.25682103,98.25682103,yes
+"loss 100%, margin 2.86%: Share Declined",0.04968122,0.04968122,yes
+"loss 100%, margin 2.86%: Saving vs Benchmark",110.67294218,110.67294218,yes
+"loss 100%, margin 5.00%: Saving per £100k",46.33506148,46.33506149,yes
+"loss 100%, margin 5.00%: Share Declined",0.01977424,0.01977424,yes
+"loss 100%, margin 5.00%: Saving vs Benchmark",46.33506148,46.33506149,yes
+"sector F: Observed Failure Rate",0.00973677,0.00973677,yes
+"sector F: Predicted Failure Rate",0.00917249,0.00917249,yes
+"sector M: Observed Failure Rate",0.00439808,0.00439808,yes
+"sector M: Predicted Failure Rate",0.00418086,0.00418086,yes
+"sector G: Observed Failure Rate",0.00848348,0.00848348,yes
+"sector G: Predicted Failure Rate",0.00781278,0.00781278,yes
+"sector L: Observed Failure Rate",0.00173115,0.00173115,yes
+"sector L: Predicted Failure Rate",0.00291385,0.00291385,yes
+"sector N: Observed Failure Rate",0.00721792,0.00721792,yes
+"sector N: Predicted Failure Rate",0.00680310,0.00680310,yes
+"sector J: Observed Failure Rate",0.00486337,0.00486337,yes
+"sector J: Predicted Failure Rate",0.00505388,0.00505388,yes
+"sector I: Observed Failure Rate",0.01673285,0.01673285,yes
+"sector I: Predicted Failure Rate",0.01962278,0.01962278,yes
+"sector C: Observed Failure Rate",0.01348634,0.01348634,yes
+"sector C: Predicted Failure Rate",0.00937991,0.00937991,yes
+"sector S: Observed Failure Rate",0.00615781,0.00615781,yes
+"sector S: Predicted Failure Rate",0.00517289,0.00517289,yes
+"sector Q: Observed Failure Rate",0.00240987,0.00240987,yes
+"sector Q: Predicted Failure Rate",0.00454922,0.00454922,yes
+"sector H: Observed Failure Rate",0.00891088,0.00891088,yes
+"sector H: Predicted Failure Rate",0.00656027,0.00656027,yes
+"sector R: Observed Failure Rate",0.00639312,0.00639312,yes
+"sector R: Predicted Failure Rate",0.00529048,0.00529048,yes
+"sector P: Observed Failure Rate",0.00481199,0.00481199,yes
+"sector P: Predicted Failure Rate",0.00646679,0.00646679,yes
+"sector T: Observed Failure Rate",0.00043888,0.00043888,yes
+"sector T: Predicted Failure Rate",0.00284277,0.00284277,yes
+"sector A: Observed Failure Rate",0.00217380,0.00217380,yes
+"sector A: Predicted Failure Rate",0.00694261,0.00694261,yes
+"sector E: Observed Failure Rate",0.01350538,0.01350538,yes
+"sector E: Predicted Failure Rate",0.00648682,0.00648682,yes
+"sector D: Observed Failure Rate",0.00135953,0.00135953,yes
+"sector D: Predicted Failure Rate",0.00608916,0.00608916,yes
+"sector O: Observed Failure Rate",0.00552899,0.00552899,yes
+"sector O: Predicted Failure Rate",0.00362546,0.00362546,yes
+"sector B: Observed Failure Rate",0.00614891,0.00614891,yes
+"sector B: Predicted Failure Rate",0.02315416,0.02315416,yes
+"sector U: Observed Failure Rate",0.00000000,0.00000000,yes
+"sector U: Predicted Failure Rate",0.00453585,0.00453585,yes
+"segment I / small: Observed Failure Rate",0.02208109,0.02208109,yes
+"segment I / small: Predicted Failure Rate",0.02199771,0.02199771,yes
+"segment C / small: Observed Failure Rate",0.01830396,0.01830396,yes
+"segment C / small: Predicted Failure Rate",0.01147941,0.01147941,yes
+"segment I / micro: Observed Failure Rate",0.01263839,0.01263839,yes
+"segment I / micro: Predicted Failure Rate",0.01769798,0.01769798,yes
+"segment F / small: Observed Failure Rate",0.01132109,0.01132109,yes
+"segment F / small: Predicted Failure Rate",0.01131082,0.01131082,yes
+"segment G / small: Observed Failure Rate",0.01089175,0.01089175,yes
+"segment G / small: Predicted Failure Rate",0.00942164,0.00942164,yes
+"segment H / small: Observed Failure Rate",0.00940805,0.00940805,yes
+"segment H / small: Predicted Failure Rate",0.00988534,0.00988534,yes
+"segment C / micro: Observed Failure Rate",0.00933710,0.00933710,yes
+"segment C / micro: Predicted Failure Rate",0.00740767,0.00740767,yes
+"segment N / small: Observed Failure Rate",0.00922562,0.00922562,yes
+"segment N / small: Predicted Failure Rate",0.00928996,0.00928996,yes
+"segment H / micro: Observed Failure Rate",0.00847825,0.00847825,yes
+"segment H / micro: Predicted Failure Rate",0.00365093,0.00365093,yes
+"segment S / small: Observed Failure Rate",0.00839978,0.00839978,yes
+"segment S / small: Predicted Failure Rate",0.00562448,0.00562448,yes
+"segment F / micro: Observed Failure Rate",0.00779240,0.00779240,yes
+"segment F / micro: Predicted Failure Rate",0.00697508,0.00697508,yes
+"segment J / small: Observed Failure Rate",0.00709866,0.00709866,yes
+"segment J / small: Predicted Failure Rate",0.00640173,0.00640173,yes
+"segment G / micro: Observed Failure Rate",0.00670680,0.00670680,yes
+"segment G / micro: Predicted Failure Rate",0.00641555,0.00641555,yes
+"segment M / small: Observed Failure Rate",0.00653186,0.00653186,yes
+"segment M / small: Predicted Failure Rate",0.00522528,0.00522528,yes
+"segment N / micro: Observed Failure Rate",0.00525328,0.00525328,yes
+"segment N / micro: Predicted Failure Rate",0.00443404,0.00443404,yes
+"segment S / micro: Observed Failure Rate",0.00485568,0.00485568,yes
+"segment S / micro: Predicted Failure Rate",0.00446482,0.00446482,yes
+"segment J / micro: Observed Failure Rate",0.00340576,0.00340576,yes
+"segment J / micro: Predicted Failure Rate",0.00399028,0.00399028,yes
+"segment Other: Observed Failure Rate",0.00306095,0.00306095,yes
+"segment Other: Predicted Failure Rate",0.00457890,0.00457890,yes
+"segment M / micro: Observed Failure Rate",0.00290532,0.00290532,yes
+"segment M / micro: Predicted Failure Rate",0.00340949,0.00340949,yes
+"segment L / small: Observed Failure Rate",0.00244211,0.00244211,yes
+"segment L / small: Predicted Failure Rate",0.00349212,0.00349212,yes
+"last four quarters: failures",1850.00000000,1850.00000000,yes
+"last four quarters: rate",0.00658534,0.00658534,yes

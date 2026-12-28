@@ -1,0 +1,24 @@
+/// Cut-offs for the saving curve. Not linked to other tables.
+table 'Tested Cut-off'
+
+	/// Decline companies whose predicted risk is above this.
+	column 'Tested Cut-off Value'
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Tested Cut-off Value
+
+	partition 'Tested Cut-off' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "Lc87EoAgDEXRnsU4hE/Q9ThDa4P717xLc8LkNuF+1zNnykfOXQ4NE4U3EoogbAlVsKpIaILQkACEjgQXBEfCEIS9YZzB9RN3m4hDLY6yOEB/ME8f"
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"cutoff"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"cutoff", type number}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"cutoff", "Tested Cut-off Value"}})
+				in
+				    Named

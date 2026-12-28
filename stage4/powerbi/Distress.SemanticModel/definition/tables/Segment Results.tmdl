@@ -1,0 +1,99 @@
+/// Pre-registered segment decisions from the single test-year scoring. Fixed results that do not recalculate.
+table 'Segment Results'
+
+	/// Sector and accounts type.
+	column 'Segment Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Segment Code
+
+	/// Links to Sector.
+	column 'Sector Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Sector Code
+
+	/// Links to Accounts Type.
+	column 'Accounts Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Accounts Code
+
+	/// Sector and accounts type in words.
+	column Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segment
+
+	/// Sampled companies in the segment.
+	column 'Companies Sampled'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Companies Sampled
+
+	/// Sampled companies that failed.
+	column 'Failures Sampled'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Failures Sampled
+
+	/// Weighted share that failed.
+	column 'Observed Rate'
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Observed Rate
+
+	/// Lower end of the 95% interval.
+	column 'Observed Low'
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Observed Low
+
+	/// Upper end of the 95% interval.
+	column 'Observed High'
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Observed High
+
+	/// Weighted average predicted risk.
+	column 'Predicted Rate'
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Predicted Rate
+
+	/// p-value for a difference from the portfolio average, Holm-corrected.
+	column 'Adjusted p-value'
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: Adjusted p-value
+
+	/// Tighten, Loosen or No change, under the pre-registered rule.
+	column Action
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action
+
+	partition 'Segment Results' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "hVZdb+M2EHy/X2Hcs+KS3F1+vDZAvpCkRXNAHw3FURIBtmRI8rX99x2KpOzkeihixKYocGdnZ2c5Nm/7pps22/6lqcZmO/VD+l1vt/2xm8bNc929YGd+rdr2+0Pdtc24Gev9Yde8VK91uzsOZw/657EZvjcvm6GemtNq1/91Wry3b+/VYWhe2u1U3nzvd/vNYfO93h1j9Kntuy+3q19W477e7arbKn1/venHQzvVu3b6p0p7XyvjqNJkKrVWxiivVSAd4ko78cE6pectr5x2zpm00iE4p/Cs0msXFIl421xg+Q3gpqb7crkEvyzBH+ru+Apsx6Ht3k7hbai0dnNAT4qCVV7mFRtnrfOUIpISDhzEznuaXWDNZCtaexZmsR7x7RI/Jr9vt0OP5NP3x+TnZ4geEF3RfKax5ClQmLGo4JGyZW/9vCnBsDGWEzRng8NfAqpAmbdaSE7pXy3pX5X0L/tunIbjXJsle8u6MkqlnMho5G7TociUvbFGUi2IRJNi8flVvKkj9jVKZoNBXZC+LPGvl/jXJf6f0Egz1rtmBU2uhmaC9hYc7H2lZWYaJweUnnmWRFwABHhIxIMwcV5JBslGW0ISiTPFwRjS3gF0QXKzILkpSL4NdTce+mGakYzomvqtWaBoqI8oHw+JsXchQbFKrA1ELkEhz8FaSQShBF6IFWSJJRYkkb5QPfar7XvdvTWzJJMULoskPkmyiEKFyqaQMRpKIZIReOfwJKhMhtiAh27mTTlWEKy3FAEJBOt0YH8G4HGh4rFQ8etxbLtmHFfj8RAZWVgg5JGFqUCqWKOdtikOkWYEDaUVwAFIyhUxHhUKykQaNFrEzM/OUNwsNNwUGn5SkEwHtFcRJzGw8yb2RAoGkQRtKJhMB2KhX1OPKLKCyMIGKj0L/7SQ8FRI+G16b4ZVdLd224wnIYACznEp+o3PfMBrDD6S9YrO8w49mF4FU8zwJvcx7NWS9VXJ+mND5mSFbXFD5SA8Cjg9KQwyZ0cOLZDFyVoMROfTbnACtUKfWIIE/IIi3RmEuyXzu5L5bffaD/s6Ipipx4TYH7t2W38wCeN1lV3BRauBF2UMoiPDXnz2LOOUJfG5PJbhVAbSPSfieiHiuhDx385QCBEu/gylowMUOZ9SFor+hPnhizg0rEhOdKFvQIP9EP9hYeGhsPD70L+iB5ByvftRBgJ1wZPSmQJ3gTG6hAf0M5pESmMEK0azZJWga7Bv9UchPC75P5b8f2zCnDtZgkPn05At2ptTctB8IAsDoEyMxHkUMkxm1B/bLi6FxbBFP5tPXZCiPxUUn7ugmBG6j1U61gvGnAmcghLmAUNnyX2s1RSHdaaGOY4PJBDhE2YZvACG9EmOKfRdgfA/csyIGBNZEiKkKQ6cUGLFMDwwWMROGFANRbCPjDfAljzH+4ZZaxcHmMHQ8tV934+YFDMBVfq/b//GbegpKmCVr09jhPOMQr1gUiGTkilhLgQx2ZMVrBL+gEc+uxDMw8CVJENyHtcVaBWjE2oBBvhpc0Hhk0QTIw+FmZ9INDMSWU73BAUc0ChuBhkNbkpwZNCU0TgXC5HHZ5xXuNQ4XGPsGrU06GfLzQUuWZmT+6Vb7ku3/NEAQjNO8dq39AgkkUsC9zNaw4wTO9oFLaBeJUuLVwxEt+lSBQABL0NWVIV1vPuQhqMBQCgA/gU="
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"segment_code", "sector_code", "accounts_band", "segment", "companies_sampled", "failures_sampled", "observed_rate", "observed_low", "observed_high", "predicted_rate", "holm_p_value", "action"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"segment_code", type text}, {"sector_code", type text}, {"accounts_band", type text}, {"segment", type text}, {"companies_sampled", Int64.Type}, {"failures_sampled", Int64.Type}, {"observed_rate", type number}, {"observed_low", type number}, {"observed_high", type number}, {"predicted_rate", type number}, {"holm_p_value", type number}, {"action", type text}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"segment_code", "Segment Code"}, {"sector_code", "Sector Code"}, {"accounts_band", "Accounts Code"}, {"segment", "Segment"}, {"companies_sampled", "Companies Sampled"}, {"failures_sampled", "Failures Sampled"}, {"observed_rate", "Observed Rate"}, {"observed_low", "Observed Low"}, {"observed_high", "Observed High"}, {"predicted_rate", "Predicted Rate"}, {"holm_p_value", "Adjusted p-value"}, {"action", "Action"}})
+				in
+				    Named

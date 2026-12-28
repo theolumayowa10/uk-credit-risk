@@ -1,0 +1,24 @@
+/// Loss choices for the scenario page. Not linked to other tables.
+table 'Loss Assumption'
+
+	/// Share of the loan lost when a borrower fails. Base case 90%.
+	column 'Loss if Failed'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Loss if Failed
+
+	partition 'Loss Assumption' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "y8kvLo7PTItPS8zMSU3hMtAzAWJTIDYDYnMQw5LLkAsA"
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"loss_if_failed"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"loss_if_failed", type number}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"loss_if_failed", "Loss if Failed"}})
+				in
+				    Named

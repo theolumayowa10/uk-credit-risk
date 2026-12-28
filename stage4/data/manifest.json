@@ -1,0 +1,58 @@
+{
+ "fact_scored_company.csv": {
+  "rows": 8667,
+  "sha256": "46f720907a9758beb8304cfa1094450a277136aa1f360799241528b88b7dc3fc"
+ },
+ "dim_sector.csv": {
+  "rows": 23,
+  "sha256": "07ca6742db27babec34abea1dfefcf2606f193056909bcfcef99309d84869214"
+ },
+ "dim_accounts_type.csv": {
+  "rows": 5,
+  "sha256": "ff3d0152a52f5767d572dd31fcb3449f7b91ed0836064c5b3f0aa0a7ca786c18"
+ },
+ "segment_result.csv": {
+  "rows": 20,
+  "sha256": "0de6b3e0e732bce85e16d40340ceb0abbab0ec54604a0edd850e4ebadc1dc2e9"
+ },
+ "success_test.csv": {
+  "rows": 5,
+  "sha256": "9c5ea4f1d2c96e1f4dd442cb0db76fae3049c86e9fa50f12e991e8838f0fb33a"
+ },
+ "gains_curve.csv": {
+  "rows": 202,
+  "sha256": "3c273a7912767b38035b5d46bb32685d4ebc11008e1634691782ac8134be3c83"
+ },
+ "sensitivity_check.csv": {
+  "rows": 6,
+  "sha256": "8ff3fcdc021b47f026931c59878581981fbf5eadcd980cb1f9e8df2058bac1b8"
+ },
+ "coverage.csv": {
+  "rows": 100,
+  "sha256": "136c3024e6ecfdfee28c3044ff19d22d8d912a39d1076d9a578c2bf5a9b09219"
+ },
+ "portfolio_base.csv": {
+  "rows": 1,
+  "sha256": "0852af8d48e7d62d65f19c9714ef26c89e66c3152fccc14a27088a634605e7b2"
+ },
+ "scenario_loss.csv": {
+  "rows": 6,
+  "sha256": "354765c94905cef84752e60da8d34a62bb549a72394957964e61d92d5d15c136"
+ },
+ "scenario_margin.csv": {
+  "rows": 5,
+  "sha256": "db2ab408e5b6e67de87796baf8d9f9b502a4a88a10ad650e0e38e8d76714dc5e"
+ },
+ "scenario_cutoff.csv": {
+  "rows": 39,
+  "sha256": "aa4577fb225f128492c18d40007a2ecaabf1c2768012ea1b2ca40b1146ba933c"
+ },
+ "security_access.csv": {
+  "rows": 4,
+  "sha256": "7aef52b0464ebcabc1d6e28f6a2dc387bc34037e771aedbfb3788930a64622f8"
+ },
+ "failure_trend.csv": {
+  "rows": 896,
+  "sha256": "70259f8c6d4d6209600c5f853c7e3e68de6be781f5fd6b27cfe8a8cac4cdaf5d"
+ }
+}

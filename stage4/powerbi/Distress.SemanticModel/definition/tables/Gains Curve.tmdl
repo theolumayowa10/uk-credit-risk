@@ -1,0 +1,37 @@
+/// Share of failures found when companies are ranked from riskiest to safest. Portfolio level only.
+table 'Gains Curve'
+
+	/// Chosen model or no-accounts benchmark.
+	column Model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Model
+
+	/// Riskiest share of companies, by weight.
+	column 'Share of Companies'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Share of Companies
+
+	/// Share of all failures inside that group.
+	column 'Share of Failures'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Share of Failures
+
+	partition 'Gains Curve' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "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"
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"model", "share_of_companies", "share_of_failures"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"model", type text}, {"share_of_companies", type number}, {"share_of_failures", type number}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"model", "Model"}, {"share_of_companies", "Share of Companies"}, {"share_of_failures", "Share of Failures"}})
+				in
+				    Named

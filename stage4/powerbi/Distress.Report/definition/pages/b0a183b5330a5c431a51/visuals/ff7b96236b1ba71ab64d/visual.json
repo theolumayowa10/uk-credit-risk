@@ -1,0 +1,278 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ff7b96236b1ba71ab64d",
+  "position": {
+    "x": 114,
+    "y": 286,
+    "z": 15000,
+    "height": 360,
+    "width": 830,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scored Companies"
+                    }
+                  },
+                  "Property": "Risk Band"
+                }
+              },
+              "queryRef": "Scored Companies.Risk Band",
+              "nativeQueryRef": "Risk Band"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Predicted Failure Rate"
+                }
+              },
+              "queryRef": "Key Measures.Predicted Failure Rate",
+              "nativeQueryRef": "Predicted Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Observed Failure Rate"
+                }
+              },
+              "queryRef": "Key Measures.Observed Failure Rate",
+              "nativeQueryRef": "Observed Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Sampled Failures"
+                }
+              },
+              "queryRef": "Key Measures.Sampled Failures",
+              "nativeQueryRef": "Sampled Failures"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"datum[''Risk Band'']\",\n      \"as\": \"q\"\n    },\n    {\n      \"calculate\": \"94 + (10 - datum.q) * 75.33333333333333\",\n      \"as\": \"px\"\n    },\n    {\n      \"calculate\": \"314 - 214 * (log(max(datum[''Observed Failure Rate''], 0.0003)) - log(0.0003)) / (log(0.1) - log(0.0003))\",\n      \"as\": \"py\"\n    },\n    {\n      \"calculate\": \"314 - 214 * (log(max(datum[''Predicted Failure Rate''], 0.0003)) - log(0.0003)) / (log(0.1) - log(0.0003))\",\n      \"as\": \"pa\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 15,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"''Actual vs predicted failure rate''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 1,\n        \"strokeDash\": [\n          5,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 62\n        },\n        \"y\": {\n          \"value\": 314.0\n        },\n        \"x2\": {\n          \"value\": 806\n        },\n        \"y2\": {\n          \"value\": 314.0\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 1,\n        \"strokeDash\": [\n          5,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 62\n        },\n        \"y\": {\n          \"value\": 269.64747148497673\n        },\n        \"x2\": {\n          \"value\": 806\n        },\n        \"y2\": {\n          \"value\": 269.64747148497673\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 1,\n        \"strokeDash\": [\n          5,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 62\n        },\n        \"y\": {\n          \"value\": 229.17626425751166\n        },\n        \"x2\": {\n          \"value\": 806\n        },\n        \"y2\": {\n          \"value\": 229.17626425751166\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 1,\n        \"strokeDash\": [\n          5,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 62\n        },\n        \"y\": {\n          \"value\": 184.82373574248837\n        },\n        \"x2\": {\n          \"value\": 806\n        },\n        \"y2\": {\n          \"value\": 184.82373574248837\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 1,\n        \"strokeDash\": [\n          5,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 62\n        },\n        \"y\": {\n          \"value\": 144.35252851502327\n        },\n        \"x2\": {\n          \"value\": 806\n        },\n        \"y2\": {\n          \"value\": 144.35252851502327\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 1,\n        \"strokeDash\": [\n          5,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 62\n        },\n        \"y\": {\n          \"value\": 99.99999999999997\n        },\n        \"x2\": {\n          \"value\": 806\n        },\n        \"y2\": {\n          \"value\": 99.99999999999997\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''0.03%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 50\n        },\n        \"y\": {\n          \"value\": 314.0\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''0.1%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 50\n        },\n        \"y\": {\n          \"value\": 269.64747148497673\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''0.3%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 50\n        },\n        \"y\": {\n          \"value\": 229.17626425751166\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''1%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 50\n        },\n        \"y\": {\n          \"value\": 184.82373574248837\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''3%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 50\n        },\n        \"y\": {\n          \"value\": 144.35252851502327\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''10%''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 50\n        },\n        \"y\": {\n          \"value\": 99.99999999999997\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Log scale''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 806\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": {\n          \"expr\": \"''Actual'' == '' '' ? 0 : 22\"\n        },\n        \"opacity\": 1,\n        \"color\": \"#f3f3f6\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"22 + 2\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"''Actual''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(22 + 9)\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Observed Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"((22 + 9) + 12.5 * (0.56 * length(''Actual'') - 0.26 * length(replace(''Actual'', /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''Actual'', /[^A-Zmw%£+]/g, ''''))) + 6)\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": {\n          \"expr\": \"''Predicted'' == '' '' ? 0 : 22\"\n        },\n        \"opacity\": 1,\n        \"color\": \"#9d9da6\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(''Actual'' == '' '' ? 22 : ((22 + 9) + 12.5 * (0.56 * length(''Actual'') - 0.26 * length(replace(''Actual'', /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''Actual'', /[^A-Zmw%£+]/g, ''''))) + 6) + 12.9 * (0.56 * length(format(datum[''Observed Failure Rate''], ''.2%'')) - 0.26 * length(replace(format(datum[''Observed Failure Rate''], ''.2%''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(format(datum[''Observed Failure Rate''], ''.2%''), /[^A-Zmw%£+]/g, ''''))) + 18) + 2\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Predicted''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"((''Actual'' == '' '' ? 22 : ((22 + 9) + 12.5 * (0.56 * length(''Actual'') - 0.26 * length(replace(''Actual'', /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''Actual'', /[^A-Zmw%£+]/g, ''''))) + 6) + 12.9 * (0.56 * length(format(datum[''Observed Failure Rate''], ''.2%'')) - 0.26 * length(replace(format(datum[''Observed Failure Rate''], ''.2%''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(format(datum[''Observed Failure Rate''], ''.2%''), /[^A-Zmw%£+]/g, ''''))) + 18) + 9)\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Predicted Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(((''Actual'' == '' '' ? 22 : ((22 + 9) + 12.5 * (0.56 * length(''Actual'') - 0.26 * length(replace(''Actual'', /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''Actual'', /[^A-Zmw%£+]/g, ''''))) + 6) + 12.9 * (0.56 * length(format(datum[''Observed Failure Rate''], ''.2%'')) - 0.26 * length(replace(format(datum[''Observed Failure Rate''], ''.2%''), /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(format(datum[''Observed Failure Rate''], ''.2%''), /[^A-Zmw%£+]/g, ''''))) + 18) + 9) + 12.5 * (0.56 * length(''Predicted'') - 0.26 * length(replace(''Predicted'', /[^iljtfrI.,:'' ]/g, '''')) + 0.1 * length(replace(''Predicted'', /[^A-Zmw%£+]/g, ''''))) + 6)\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"datum.q == 1 ? ''Riskiest'' : datum.q == 10 ? ''Safest'' : toString(11 - datum.q)\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"datum.px\"\n          }\n        },\n        \"y\": {\n          \"value\": 338\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"window\": [\n            {\n              \"op\": \"lag\",\n              \"field\": \"px\",\n              \"as\": \"xa\"\n            },\n            {\n              \"op\": \"lag\",\n              \"field\": \"pa\",\n              \"as\": \"ya\"\n            },\n            {\n              \"op\": \"lead\",\n              \"field\": \"px\",\n              \"as\": \"xb\"\n            },\n            {\n              \"op\": \"lead\",\n              \"field\": \"pa\",\n              \"as\": \"yb\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"px\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"[0, 0.25, 0.5, 0.75, 1]\",\n          \"as\": \"u\"\n        },\n        {\n          \"flatten\": [\n            \"u\"\n          ]\n        },\n        {\n          \"calculate\": \"datum.px + pow(1 - datum.u, 2) * 0.09 * ((isValid(datum.xa) ? datum.xa : datum.px) - datum.px) + pow(datum.u, 2) * 0.09 * ((isValid(datum.xb) ? datum.xb : datum.px) - datum.px)\",\n          \"as\": \"cx_\"\n        },\n        {\n          \"calculate\": \"datum.pa + pow(1 - datum.u, 2) * 0.09 * ((isValid(datum.ya) ? datum.ya : datum.pa) - datum.pa) + pow(datum.u, 2) * 0.09 * ((isValid(datum.yb) ? datum.yb : datum.pa) - datum.pa)\",\n          \"as\": \"cy_\"\n        },\n        {\n          \"calculate\": \"datum[''px''] * 10 + datum.u\",\n          \"as\": \"ord_\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeJoin\": \"round\",\n        \"strokeCap\": \"round\",\n        \"color\": \"#85858e\",\n        \"strokeWidth\": 1.6,\n        \"strokeDash\": [\n          6,\n          5\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"cx_\",\n          \"type\": \"quantitative\",\n          \"scale\": null,\n          \"axis\": null\n        },\n        \"y\": {\n          \"field\": \"cy_\",\n          \"type\": \"quantitative\",\n          \"scale\": null,\n          \"axis\": null\n        },\n        \"order\": {\n          \"field\": \"ord_\",\n          \"type\": \"quantitative\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"window\": [\n            {\n              \"op\": \"lag\",\n              \"field\": \"px\",\n              \"as\": \"xa\"\n            },\n            {\n              \"op\": \"lag\",\n              \"field\": \"py\",\n              \"as\": \"ya\"\n            },\n            {\n              \"op\": \"lead\",\n              \"field\": \"px\",\n              \"as\": \"xb\"\n            },\n            {\n              \"op\": \"lead\",\n              \"field\": \"py\",\n              \"as\": \"yb\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"px\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"[0, 0.25, 0.5, 0.75, 1]\",\n          \"as\": \"u\"\n        },\n        {\n          \"flatten\": [\n            \"u\"\n          ]\n        },\n        {\n          \"calculate\": \"datum.px + pow(1 - datum.u, 2) * 0.09 * ((isValid(datum.xa) ? datum.xa : datum.px) - datum.px) + pow(datum.u, 2) * 0.09 * ((isValid(datum.xb) ? datum.xb : datum.px) - datum.px)\",\n          \"as\": \"cx_\"\n        },\n        {\n          \"calculate\": \"datum.py + pow(1 - datum.u, 2) * 0.09 * ((isValid(datum.ya) ? datum.ya : datum.py) - datum.py) + pow(datum.u, 2) * 0.09 * ((isValid(datum.yb) ? datum.yb : datum.py) - datum.py)\",\n          \"as\": \"cy_\"\n        },\n        {\n          \"calculate\": \"datum[''px''] * 10 + datum.u\",\n          \"as\": \"ord_\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeJoin\": \"round\",\n        \"strokeCap\": \"round\",\n        \"color\": \"#f3f3f6\",\n        \"strokeWidth\": 2.3\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"cx_\",\n          \"type\": \"quantitative\",\n          \"scale\": null,\n          \"axis\": null\n        },\n        \"y\": {\n          \"field\": \"cy_\",\n          \"type\": \"quantitative\",\n          \"scale\": null,\n          \"axis\": null\n        },\n        \"order\": {\n          \"field\": \"ord_\",\n          \"type\": \"quantitative\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": {\n          \"x1\": 0,\n          \"y1\": 0,\n          \"x2\": 0,\n          \"y2\": 1,\n          \"gradient\": \"linear\",\n          \"stops\": [\n            {\n              \"offset\": 0,\n              \"color\": \"#c9c9cf\"\n            },\n            {\n              \"offset\": 0.55,\n              \"color\": \"#77777f\"\n            },\n            {\n              \"offset\": 1,\n              \"color\": \"rgba(200,200,204,0)\"\n            }\n          ]\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(datum.px) - 0.8\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(datum.py < 194) ? datum.py : 170\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"(datum.px) + 0.8\"\n          }\n        },\n        \"y2\": {\n          \"value\": 320\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"shape\": \"circle\",\n        \"filled\": true,\n        \"opacity\": 0.75,\n        \"size\": 1150,\n        \"color\": \"#4b4b52\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"datum.px\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.py\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"shape\": \"circle\",\n        \"filled\": true,\n        \"opacity\": 1,\n        \"size\": 760,\n        \"color\": \"#1d1d21\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"datum.px\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.py\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"shape\": \"circle\",\n        \"filled\": true,\n        \"opacity\": 1,\n        \"size\": 210,\n        \"fill\": \"#1d1d21\",\n        \"stroke\": \"#f3f3f6\",\n        \"strokeWidth\": 3\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"datum.px\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.py\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 9,\n        \"color\": {\n          \"gradient\": \"radial\",\n          \"stops\": [\n            {\n              \"offset\": 0,\n              \"color\": \"#4d4d55\"\n            },\n            {\n              \"offset\": 1,\n              \"color\": \"#36363d\"\n            }\n          ]\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"((datum.py < 194) ? datum.py + 74 : 94)\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) + 88.0\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 76\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 10.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#c9c9cd\",\n        \"text\": {\n          \"expr\": \"datum.q == 1 ? ''Riskiest tenth'' : datum.q == 10 ? ''Safest tenth'' : ''Tenth '' + (11 - datum.q) + '' of 10''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 14\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 17\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#ffffff\",\n        \"strokeWidth\": 2.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 15\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 39 - 5\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 15\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 39 + 5\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#ffffff\",\n        \"text\": {\n          \"expr\": \"''Actual''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 24\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 39\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#ffffff\",\n        \"text\": {\n          \"expr\": \"format(datum[''Observed Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) + 74.0\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 39\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#b9b9be\",\n        \"strokeWidth\": 2.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 15\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 60 - 5\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 15\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 60 + 5\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#b9b9be\",\n        \"text\": {\n          \"expr\": \"''Predicted''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) - 88.0 + 24\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 60\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.q == (isValid(h.q) ? h.q[0] : 1)\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#b9b9be\",\n        \"text\": {\n          \"expr\": \"format(datum[''Predicted Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"(clamp(datum.px + ((datum.py < 194) ? (datum.px > 415.0 ? -118.0 : 118.0) : 0), 100.0, 730.0)) + 74.0\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"(((datum.py < 194) ? datum.py + 74 : 94)) + 60\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"opacity\": 0\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"max(0, datum.px - 38)\"\n          }\n        },\n        \"y\": {\n          \"value\": 94\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"min(830, datum.px + 38)\"\n          }\n        },\n        \"y2\": {\n          \"value\": 322\n        }\n      },\n      \"params\": [\n        {\n          \"name\": \"h\",\n          \"select\": {\n            \"type\": \"point\",\n            \"fields\": [\n              \"q\"\n            ],\n            \"on\": \"pointerover\",\n            \"clear\": \"pointerout\"\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#f3f3f6\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actual and predicted failure rate for ten risk bands, safest to riskiest, on a log scale.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

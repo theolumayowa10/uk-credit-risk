@@ -1,0 +1,303 @@
+/// Holds the measures. It has no data of its own.
+table 'Key Measures'
+
+	/// Companies on the register that the scored sample stands for.
+	measure Companies = SUM ( 'Scored Companies'[Weight] )
+		formatString: #,##0
+		displayFolder: 1 Risk
+
+	/// Scored companies in the sample.
+	measure 'Sampled Companies' = COUNTROWS ( 'Scored Companies' )
+		formatString: #,##0
+		displayFolder: 1 Risk
+
+	/// Sampled companies that failed. Shows how much evidence sits behind a rate.
+	measure 'Sampled Failures' = SUM ( 'Scored Companies'[Failed] )
+		formatString: #,##0
+		displayFolder: 1 Risk
+
+	/// Failures the sample stands for.
+	measure Failures = SUMX ( 'Scored Companies', 'Scored Companies'[Weight] * 'Scored Companies'[Failed] )
+		formatString: #,##0
+		displayFolder: 1 Risk
+
+	/// Weighted average predicted risk.
+	measure 'Predicted Failure Rate' = DIVIDE ( SUMX ( 'Scored Companies', 'Scored Companies'[Weight] * 'Scored Companies'[Predicted Risk] ), [Companies] )
+		formatString: 0.00%
+		displayFolder: 1 Risk
+
+	/// Weighted share of companies that failed within 12 months.
+	measure 'Observed Failure Rate' = DIVIDE ( [Failures], [Companies] )
+		formatString: 0.00%
+		displayFolder: 1 Risk
+
+	/// Failure rate of all scored companies. Slicers and row-level security do not change it.
+	measure 'Portfolio Failure Rate' = MAX ( 'Portfolio Base'[Portfolio Rate] )
+		formatString: 0.00%
+		displayFolder: 1 Risk
+
+	/// Portfolio rate for the segment chart. Blank where a segment is filtered out, so that slicers remove it from the chart.
+	measure 'Portfolio Line' = IF ( NOT ISEMPTY ( 'Segment Results' ), [Portfolio Failure Rate] )
+		formatString: 0.00%
+		displayFolder: 1 Risk
+
+	/// Observed failure rate as a multiple of the portfolio rate.
+	measure 'Risk vs Portfolio' = DIVIDE ( [Observed Failure Rate], [Portfolio Failure Rate] )
+		formatString: 0.0"x"
+		displayFolder: 1 Risk
+
+	/// Share of companies that failed in the quarter. Use it with a quarter on the axis.
+	measure 'Quarterly Failure Rate' = DIVIDE ( SUM ( 'Failure Trend'[Trend Failures] ), SUM ( 'Failure Trend'[Trend Companies] ) )
+		formatString: 0.00%
+		displayFolder: 1 Risk
+
+	/// The same for all scored companies. Slicers do not change it.
+	measure 'Quarterly Portfolio Rate' = MAX ( 'Failure Trend'[Portfolio Quarterly Rate] )
+		formatString: 0.00%
+		displayFolder: 1 Risk
+
+	/// Sampled failures behind the quarterly rate.
+	measure 'Quarterly Sampled Failures' = SUM ( 'Failure Trend'[Trend Sampled Failures] )
+		formatString: #,##0
+		displayFolder: 1 Risk
+
+	/// Share of all represented failures that fall in the selection.
+	measure 'Share of All Failures' = DIVIDE ( [Failures], CALCULATE ( [Failures], REMOVEFILTERS ( 'Scored Companies' ), REMOVEFILTERS ( Sector ), REMOVEFILTERS ( 'Accounts Type' ) ) )
+		formatString: 0%
+		displayFolder: 1 Risk
+
+	/// Share of in-scope companies that could be scored.
+	measure 'Share Scored' = CALCULATE ( [Coverage Share], Coverage[Scoring Status] = "Scored" )
+		formatString: 0%
+		displayFolder: 2 Reliability
+
+	/// Test-year ranking quality. Fixed.
+	measure 'Tested AUC' = CALCULATE ( MAX ( 'Success Tests'[Estimate] ), 'Success Tests'[Test Order] = 1 )
+		formatString: 0.000
+		displayFolder: 2 Reliability
+
+	/// Test-year gain over the no-accounts benchmark. Fixed.
+	measure 'Tested AUC Gain' = CALCULATE ( MAX ( 'Success Tests'[Estimate] ), 'Success Tests'[Test Order] = 2 )
+		formatString: 0.000
+		displayFolder: 2 Reliability
+
+	/// Test-year saving per £100,000 in the base case. Fixed.
+	measure 'Tested Saving' = CALCULATE ( MAX ( 'Success Tests'[Estimate] ), 'Success Tests'[Test Order] = 5 )
+		formatString: £#,##0
+		displayFolder: 2 Reliability
+
+	/// Lower end of its 95% interval.
+	measure 'Tested Saving Low' = CALCULATE ( MAX ( 'Success Tests'[Low] ), 'Success Tests'[Test Order] = 5 )
+		formatString: £#,##0
+		displayFolder: 2 Reliability
+
+	/// Upper end of its 95% interval.
+	measure 'Tested Saving High' = CALCULATE ( MAX ( 'Success Tests'[High] ), 'Success Tests'[Test Order] = 5 )
+		formatString: £#,##0
+		displayFolder: 2 Reliability
+
+	/// Failures found in the riskiest 10% by the model. Fixed.
+	measure 'Model Share at 10%' = CALCULATE ( MAX ( 'Gains Curve'[Share of Failures] ), 'Gains Curve'[Model] = "Chosen model", 'Gains Curve'[Share of Companies] = 0.1 )
+		formatString: 0%
+		displayFolder: 2 Reliability
+
+	/// Same for the no-accounts benchmark. Fixed.
+	measure 'Benchmark Share at 10%' = CALCULATE ( MAX ( 'Gains Curve'[Share of Failures] ), 'Gains Curve'[Model] = "No-accounts benchmark", 'Gains Curve'[Share of Companies] = 0.1 )
+		formatString: 0%
+		displayFolder: 2 Reliability
+
+	/// 1.00 means risks are right on average. Above 1 means risk is understated.
+	measure 'Observed over Predicted' = DIVIDE ( [Observed Failure Rate], [Predicted Failure Rate] )
+		formatString: 0.00
+		displayFolder: 2 Reliability
+
+	/// Failures found in the riskiest tenth of the whole portfolio.
+	measure 'Share of Failures in Riskiest 10%' = DIVIDE ( CALCULATE ( [Failures], 'Scored Companies'[Risk Band] = 1 ), [Failures] )
+		formatString: 0%
+		displayFolder: 2 Reliability
+
+	/// In-scope companies represented.
+	measure 'Coverage Companies' = SUM ( Coverage[Covered Companies] )
+		formatString: #,##0
+		displayFolder: 2 Reliability
+
+	/// Share of in-scope companies in each scoring status.
+	measure 'Coverage Share' = DIVIDE ( [Coverage Companies], CALCULATE ( [Coverage Companies], REMOVEFILTERS ( Coverage[Scoring Status] ) ) )
+		formatString: 0%
+		displayFolder: 2 Reliability
+
+	/// Failure rate in each scoring status.
+	measure 'Coverage Failure Rate' = DIVIDE ( SUM ( Coverage[Covered Failures] ), [Coverage Companies] )
+		formatString: 0.00%
+		displayFolder: 2 Reliability
+
+	/// Selected loss, or 90% if none or several are selected.
+	measure 'Loss Used' = SELECTEDVALUE ( 'Loss Assumption'[Loss if Failed], 0.9 )
+		formatString: 0%
+		displayFolder: 3 Scenario
+
+	/// Selected margin, or 2.86% if none or several are selected.
+	measure 'Margin Used' = SELECTEDVALUE ( 'Margin Assumption'[Lending Margin], 0.0286 )
+		formatString: 0.00%
+		displayFolder: 3 Scenario
+
+	/// Decline above this risk. It is the point where expected loss equals lost margin.
+	measure 'Cut-off Used' = DIVIDE ( [Margin Used], [Margin Used] + [Loss Used] )
+		formatString: 0.00%
+		displayFolder: 3 Scenario
+
+	/// Share of scored companies declined at the cut-off.
+	measure 'Share Declined' =
+			VAR _cutoff = [Cut-off Used]
+			RETURN
+			    DIVIDE ( CALCULATE ( [Companies], 'Scored Companies'[Predicted Risk] > _cutoff ), [Companies] )
+		formatString: 0.0%
+		displayFolder: 3 Scenario
+
+	/// Share of failures among the declined companies.
+	measure 'Share of Failures Avoided' =
+			VAR _cutoff = [Cut-off Used]
+			RETURN
+			    DIVIDE ( CALCULATE ( [Failures], 'Scored Companies'[Predicted Risk] > _cutoff ), [Failures] )
+		formatString: 0%
+		displayFolder: 3 Scenario
+
+	/// Good borrowers turned away for each failure avoided.
+	measure 'Good Borrowers Declined per Failure Avoided' =
+			VAR _cutoff = [Cut-off Used]
+			RETURN
+			    VAR _failures = CALCULATE ( [Failures], 'Scored Companies'[Predicted Risk] > _cutoff )
+			    VAR _companies = CALCULATE ( [Companies], 'Scored Companies'[Predicted Risk] > _cutoff )
+			    RETURN
+			        DIVIDE ( _companies - _failures, _failures )
+		formatString: 0.0
+		displayFolder: 3 Scenario
+
+	/// Most good borrowers that can be declined per failure avoided before the rule loses money.
+	measure 'Break-even Ratio' = DIVIDE ( [Loss Used], [Margin Used] )
+		formatString: 0.0
+		displayFolder: 3 Scenario
+
+	/// Expected loss per £100,000 lent when nobody is declined.
+	measure 'Cost of Lending to All' = 100000 * [Observed Failure Rate] * [Loss Used]
+		formatString: £#,##0
+		displayFolder: 3 Scenario
+
+	/// Expected loss plus lost margin per £100,000 when the model declines above the cut-off.
+	measure 'Cost with Model' =
+			VAR _loss = [Loss Used]
+			VAR _margin = [Margin Used]
+			VAR _cutoff = [Cut-off Used]
+			RETURN
+			    100000
+			        * DIVIDE (
+			            SUMX (
+			                'Scored Companies',
+			                'Scored Companies'[Weight]
+			                    * IF (
+			                        'Scored Companies'[Predicted Risk] > _cutoff,
+			                        ( 1 - 'Scored Companies'[Failed] ) * _margin,
+			                        'Scored Companies'[Failed] * _loss
+			                    )
+			            ),
+			            [Companies]
+			        )
+		formatString: £#,##0
+		displayFolder: 3 Scenario
+
+	/// Saving per £100,000 against lending to everyone.
+	measure 'Saving per £100k' = [Cost of Lending to All] - [Cost with Model]
+		formatString: £#,##0;-£#,##0
+		displayFolder: 3 Scenario
+
+	/// Same, using the no-accounts benchmark.
+	measure 'Cost with Benchmark' =
+			VAR _loss = [Loss Used]
+			VAR _margin = [Margin Used]
+			VAR _cutoff = [Cut-off Used]
+			RETURN
+			    100000
+			        * DIVIDE (
+			            SUMX (
+			                'Scored Companies',
+			                'Scored Companies'[Weight]
+			                    * IF (
+			                        'Scored Companies'[Benchmark Risk] > _cutoff,
+			                        ( 1 - 'Scored Companies'[Failed] ) * _margin,
+			                        'Scored Companies'[Failed] * _loss
+			                    )
+			            ),
+			            [Companies]
+			        )
+		formatString: £#,##0
+		displayFolder: 3 Scenario
+
+	/// Saving per £100,000 against the no-accounts benchmark.
+	measure 'Saving vs Benchmark per £100k' = [Cost with Benchmark] - [Cost with Model]
+		formatString: £#,##0;-£#,##0
+		displayFolder: 3 Scenario
+
+	/// Saving at each cut-off if the no-accounts benchmark made the decision.
+	measure 'Benchmark Saving at Tested Cut-off' = [Cost of Lending to All] - [Benchmark Cost at Tested Cut-off]
+		formatString: £#,##0;-£#,##0
+		displayFolder: 3 Scenario
+
+	/// Benchmark cost per £100,000 at a cut-off on the curve.
+	measure 'Benchmark Cost at Tested Cut-off' =
+			VAR _loss = [Loss Used]
+			VAR _margin = [Margin Used]
+			VAR _cutoff = SELECTEDVALUE ( 'Tested Cut-off'[Tested Cut-off Value], [Cut-off Used] )
+			RETURN
+			    100000
+			        * DIVIDE (
+			            SUMX (
+			                'Scored Companies',
+			                'Scored Companies'[Weight]
+			                    * IF (
+			                        'Scored Companies'[Benchmark Risk] > _cutoff,
+			                        ( 1 - 'Scored Companies'[Failed] ) * _margin,
+			                        'Scored Companies'[Failed] * _loss
+			                    )
+			            ),
+			            [Companies]
+			        )
+		formatString: £#,##0
+		displayFolder: 3 Scenario
+
+	/// Expected cost per £100,000 at a cut-off on the curve.
+	measure 'Cost at Tested Cut-off' =
+			VAR _loss = [Loss Used]
+			VAR _margin = [Margin Used]
+			VAR _cutoff = SELECTEDVALUE ( 'Tested Cut-off'[Tested Cut-off Value], [Cut-off Used] )
+			RETURN
+			    100000
+			        * DIVIDE (
+			            SUMX (
+			                'Scored Companies',
+			                'Scored Companies'[Weight]
+			                    * IF (
+			                        'Scored Companies'[Predicted Risk] > _cutoff,
+			                        ( 1 - 'Scored Companies'[Failed] ) * _margin,
+			                        'Scored Companies'[Failed] * _loss
+			                    )
+			            ),
+			            [Companies]
+			        )
+		formatString: £#,##0
+		displayFolder: 3 Scenario
+
+	/// Saving per £100,000 at each cut-off on the curve.
+	measure 'Saving at Tested Cut-off' = [Cost of Lending to All] - [Cost at Tested Cut-off]
+		formatString: £#,##0;-£#,##0
+		displayFolder: 3 Scenario
+
+	/// Placeholder column.
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})

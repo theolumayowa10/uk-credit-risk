@@ -1,0 +1,3 @@
+/// Head of credit risk and model validation. Sees every sector.
+role 'Portfolio view'
+	modelPermission: read

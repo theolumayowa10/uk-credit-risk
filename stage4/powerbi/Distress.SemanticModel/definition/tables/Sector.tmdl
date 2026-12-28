@@ -1,0 +1,36 @@
+/// SIC 2007 sections. Row-level security filters this table.
+table Sector
+
+	/// SIC 2007 section letter.
+	column 'Sector Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Sector Code
+
+	/// Short sector name used in the report.
+	column Sector
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Sector
+
+	/// Section name in the SIC 2007 classification.
+	column 'Official Section Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Official Section Name
+
+	partition Sector = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "fVNBctswDLzzFRydcehMH9BxUqdOWydunE6OHpqCJE4p0gXIuP59QUlx5DbtycACXi6AFaNNkXY21gg8xBCbxlln/K7kLoZdMD2qD3AXk+ZkEtazUEfSdaTehKQLiVrAoiVns0+ZEKp5optIyIlO2oRaN447F9pKXcHaBYmmn6H4Mxuik2TqGtYm5MZYoRia5pn6CMuA1J6gWnpRK2+5dALdGh5oOKHpK7WEJ9FKA3Q0AkI1ApwPBy/9jEck0+JrR6Vu4DoGUZuHJVwk6hM8ddEjGz/+hTAZ598EdSIja1nBI5nAh0hpUhbLg6+oKcTzkrqFVeSDS8aXmRbWxr6P9WtfE6M0Iz07i+oz3Iam3OFcLu05ODsg/6+qL3Djggl2FO4CZyrZhIoXLnH1FR5QQBw8MI/VGjYUG2QWWkEneQzVHJaFW4chOTHawJzQdkWMr9QdXGV2QVqH68hmYFH34gzZvoh9HiVOpTO/uodN3vtCN2uWud9E1QaWdZ42c47UN1jJJKkbX4jD3MdIP/4BqwdYUOLp1pZw5KsKCFrGQ7mqC71Ef/RUagv3qSsGfNnPZaoe5faZUfxU8yzU4mvsDz6ekFh9h+WvMhESOfGM6PoL0PtYu7KeQg/b3vhyk7Zo4uKBvWy6hu0LcnQyZlM+Bp06E/T7d3IaTroRI8sXzOo3"
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"sector_code", "sector", "official_section_name"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"sector_code", type text}, {"sector", type text}, {"official_section_name", type text}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"sector_code", "Sector Code"}, {"sector", "Sector"}, {"official_section_name", "Official Section Name"}})
+				in
+				    Named

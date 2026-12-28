@@ -1,0 +1,39 @@
+/// Type of accounts filed, which is a rough guide to company size.
+table 'Accounts Type'
+
+	/// Accounts type code.
+	column 'Accounts Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Accounts Code
+
+	/// Micro, small-company or larger accounts.
+	column 'Accounts Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Accounts Type
+		sortByColumn: 'Accounts Order'
+
+	/// Sort order.
+	column 'Accounts Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Accounts Order
+
+	partition 'Accounts Type' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "RY1NCoMwEIX3c4ocYFzU6i3qqu5lmgQbSDIymYLevlGQbL7H+4FH1vIva1k+lB3S7fTYPBYWXVicF0jBCuN00twjfEBJFCO+T3aW00b5aHUPkWT1gq9LWvEE1m/N53piMquJoah3ONSbvep0cYQ/"
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"accounts_band", "accounts_type", "sort_order"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"accounts_band", type text}, {"accounts_type", type text}, {"sort_order", Int64.Type}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"accounts_band", "Accounts Code"}, {"accounts_type", "Accounts Type"}, {"sort_order", "Accounts Order"}})
+				in
+				    Named

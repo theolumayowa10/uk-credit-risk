@@ -1,0 +1,384 @@
+{
+ "tables": {
+  "audit_checks": 47,
+  "audit_sampling_frame": 7,
+  "dim_accounts_type": 13,
+  "dim_company": 25562,
+  "dim_observation_date": 4,
+  "dim_scoring_status": 9,
+  "dim_sector": 22,
+  "fact_company_date": 72928,
+  "fact_outcome": 56487,
+  "preprocessing_from_training": 8
+ },
+ "rows_by_date": [
+  {
+   "d": "2022-12-01",
+   "split": "train",
+   "in_scope_rows": 19386,
+   "scored": 11648
+  },
+  {
+   "d": "2023-12-01",
+   "split": "train",
+   "in_scope_rows": 19024,
+   "scored": 11066
+  },
+  {
+   "d": "2024-12-01",
+   "split": "validation",
+   "in_scope_rows": 18077,
+   "scored": 10039
+  },
+  {
+   "d": "2025-12-01",
+   "split": "test",
+   "in_scope_rows": 16441,
+   "scored": 8667
+  }
+ ],
+ "status_train_validation": [
+  {
+   "status_name": "Scored",
+   "n_rows": 32753,
+   "failures": 3363,
+   "weighted_share_pct": 51.26,
+   "weighted_failure_rate_pct": 0.777
+  },
+  {
+   "status_name": "No accounts in the prior 24 months",
+   "n_rows": 13351,
+   "failures": 529,
+   "weighted_share_pct": 26.76,
+   "weighted_failure_rate_pct": 0.231
+  },
+  {
+   "status_name": "Latest accounts are dormant",
+   "n_rows": 3947,
+   "failures": 72,
+   "weighted_share_pct": 9.82,
+   "weighted_failure_rate_pct": 0.088
+  },
+  {
+   "status_name": "Excluded: finance, insurance or dormant code",
+   "n_rows": 2945,
+   "failures": 108,
+   "weighted_share_pct": 6.29,
+   "weighted_failure_rate_pct": 0.18
+  },
+  {
+   "status_name": "Paper or PDF only, no tagged version",
+   "n_rows": 2389,
+   "failures": 194,
+   "weighted_share_pct": 3.57,
+   "weighted_failure_rate_pct": 0.631
+  },
+  {
+   "status_name": "Needed figures not tagged",
+   "n_rows": 1101,
+   "failures": 58,
+   "weighted_share_pct": 2.3,
+   "weighted_failure_rate_pct": 0.363
+  },
+  {
+   "status_name": "No document held",
+   "n_rows": 1,
+   "failures": 0,
+   "weighted_share_pct": 0.0,
+   "weighted_failure_rate_pct": 0.0
+  }
+ ],
+ "failure_rate_by_date": [
+  {
+   "d": "2022-12-01",
+   "split": "train",
+   "n_rows": 19386,
+   "failures": 1013,
+   "companies_represented": 4756170.0,
+   "failures_represented": 25790.0,
+   "weighted_failure_rate_pct": 0.542,
+   "struck_off": 1416,
+   "weighted_strike_off_pct": 12.86
+  },
+  {
+   "d": "2023-12-01",
+   "split": "train",
+   "n_rows": 19024,
+   "failures": 1346,
+   "companies_represented": 4937925.0,
+   "failures_represented": 25027.0,
+   "weighted_failure_rate_pct": 0.507,
+   "struck_off": 1414,
+   "weighted_strike_off_pct": 12.46
+  },
+  {
+   "d": "2024-12-01",
+   "split": "validation",
+   "n_rows": 18077,
+   "failures": 1965,
+   "companies_represented": 5121551.0,
+   "failures_represented": 24915.0,
+   "weighted_failure_rate_pct": 0.486,
+   "struck_off": 1409,
+   "weighted_strike_off_pct": 14.28
+  }
+ ],
+ "scored_failure_rate_by_date": [
+  {
+   "d": "2022-12-01",
+   "n_rows": 11648,
+   "failures": 813,
+   "weighted_failure_rate_pct": 0.844,
+   "max_weight": 528.662,
+   "weighted_failures": 20869.0,
+   "effective_failures": 341.0
+  },
+  {
+   "d": "2023-12-01",
+   "n_rows": 11066,
+   "failures": 1057,
+   "weighted_failure_rate_pct": 0.773,
+   "max_weight": 528.662,
+   "weighted_failures": 19583.0,
+   "effective_failures": 376.0
+  },
+  {
+   "d": "2024-12-01",
+   "n_rows": 10039,
+   "failures": 1493,
+   "weighted_failure_rate_pct": 0.718,
+   "max_weight": 528.662,
+   "weighted_failures": 18572.0,
+   "effective_failures": 605.0
+  }
+ ],
+ "failures_by_group": [
+  {
+   "sampling_group": "active",
+   "n_rows": 19263,
+   "failures": 0,
+   "scored_failures": 0,
+   "weight": 476.7259
+  },
+  {
+   "sampling_group": "dissolved_y1",
+   "n_rows": 1421,
+   "failures": 4,
+   "scored_failures": 4,
+   "weight": 432.048
+  },
+  {
+   "sampling_group": "dissolved_y2",
+   "n_rows": 2554,
+   "failures": 90,
+   "scored_failures": 74,
+   "weight": 435.2306666666667
+  },
+  {
+   "sampling_group": "dissolved_y3",
+   "n_rows": 3304,
+   "failures": 166,
+   "scored_failures": 130,
+   "weight": 518.912
+  },
+  {
+   "sampling_group": "dissolved_y4",
+   "n_rows": 2775,
+   "failures": 206,
+   "scored_failures": 157,
+   "weight": 528.662
+  },
+  {
+   "sampling_group": "insolvency_status",
+   "n_rows": 20436,
+   "failures": 3858,
+   "scored_failures": 2998,
+   "weight": 9.437
+  },
+  {
+   "sampling_group": "strike_off_proposed",
+   "n_rows": 6734,
+   "failures": 0,
+   "scored_failures": 0,
+   "weight": 128.88566666666668
+  }
+ ],
+ "unscored_by_sector_train_validation": [
+  {
+   "sector_name": "Wholesale and retail trade",
+   "n_rows": 3335,
+   "failures": 107,
+   "weighted_failure_rate_pct": 0.153
+  },
+  {
+   "sector_name": "Professional, scientific and technical",
+   "n_rows": 2680,
+   "failures": 86,
+   "weighted_failure_rate_pct": 0.153
+  },
+  {
+   "sector_name": "Construction",
+   "n_rows": 2338,
+   "failures": 132,
+   "weighted_failure_rate_pct": 0.318
+  },
+  {
+   "sector_name": "Real estate",
+   "n_rows": 1841,
+   "failures": 34,
+   "weighted_failure_rate_pct": 0.049
+  },
+  {
+   "sector_name": "Administrative and support services",
+   "n_rows": 1830,
+   "failures": 102,
+   "weighted_failure_rate_pct": 0.327
+  },
+  {
+   "sector_name": "Accommodation and food service",
+   "n_rows": 1748,
+   "failures": 155,
+   "weighted_failure_rate_pct": 0.833
+  },
+  {
+   "sector_name": "Information and communication",
+   "n_rows": 1619,
+   "failures": 58,
+   "weighted_failure_rate_pct": 0.171
+  },
+  {
+   "sector_name": "Manufacturing",
+   "n_rows": 1042,
+   "failures": 53,
+   "weighted_failure_rate_pct": 0.205
+  },
+  {
+   "sector_name": "Other services",
+   "n_rows": 883,
+   "failures": 28,
+   "weighted_failure_rate_pct": 0.262
+  },
+  {
+   "sector_name": "Transportation and storage",
+   "n_rows": 765,
+   "failures": 33,
+   "weighted_failure_rate_pct": 0.387
+  },
+  {
+   "sector_name": "Health and social work",
+   "n_rows": 705,
+   "failures": 25,
+   "weighted_failure_rate_pct": 0.196
+  },
+  {
+   "sector_name": "Not stated or dormant code",
+   "n_rows": 519,
+   "failures": 0,
+   "weighted_failure_rate_pct": 0.0
+  },
+  {
+   "sector_name": "Arts, entertainment and recreation",
+   "n_rows": 439,
+   "failures": 15,
+   "weighted_failure_rate_pct": 0.239
+  },
+  {
+   "sector_name": "Education",
+   "n_rows": 312,
+   "failures": 7,
+   "weighted_failure_rate_pct": 0.129
+  },
+  {
+   "sector_name": "Households as employers",
+   "n_rows": 276,
+   "failures": 0,
+   "weighted_failure_rate_pct": 0.0
+  },
+  {
+   "sector_name": "Electricity, gas and steam",
+   "n_rows": 129,
+   "failures": 4,
+   "weighted_failure_rate_pct": 0.79
+  },
+  {
+   "sector_name": "Water supply, sewerage and waste",
+   "n_rows": 114,
+   "failures": 10,
+   "weighted_failure_rate_pct": 0.367
+  },
+  {
+   "sector_name": "Agriculture, forestry and fishing",
+   "n_rows": 109,
+   "failures": 3,
+   "weighted_failure_rate_pct": 0.066
+  },
+  {
+   "sector_name": "Public administration",
+   "n_rows": 51,
+   "failures": 1,
+   "weighted_failure_rate_pct": 0.059
+  },
+  {
+   "sector_name": "Mining and quarrying",
+   "n_rows": 46,
+   "failures": 0,
+   "weighted_failure_rate_pct": 0.0
+  },
+  {
+   "sector_name": "Extraterritorial bodies",
+   "n_rows": 8,
+   "failures": 0,
+   "weighted_failure_rate_pct": 0.0
+  }
+ ],
+ "caps_and_medians": [
+  {
+   "feature": "wc_to_ta",
+   "cap_low_p01": -52.39657583526785,
+   "median": 0.19496721049574156,
+   "cap_high_p99": 1.0
+  },
+  {
+   "feature": "cash_to_ta",
+   "cap_low_p01": 0.0,
+   "median": 0.20503338515291852,
+   "cap_high_p99": 1.0
+  },
+  {
+   "feature": "tl_to_ta",
+   "cap_low_p01": -0.02501738299417214,
+   "median": 0.8792797851955623,
+   "cap_high_p99": 72.85064696892509
+  },
+  {
+   "feature": "log_total_assets",
+   "cap_low_p01": 2.302585092994046,
+   "median": 11.357160102831605,
+   "cap_high_p99": 16.16087462301877
+  },
+  {
+   "feature": "log_employees",
+   "cap_low_p01": 0.0,
+   "median": 1.0986122886681098,
+   "cap_high_p99": 4.1588830833596715
+  },
+  {
+   "feature": "log_age",
+   "cap_low_p01": 0.5228757807510538,
+   "median": 2.0198644545117985,
+   "cap_high_p99": 4.035698872579485
+  },
+  {
+   "feature": "change_na_to_ta",
+   "cap_low_p01": -19.239728439271857,
+   "median": 0.0,
+   "cap_high_p99": 1.121093551235051
+  },
+  {
+   "feature": "months_since_balance_sheet",
+   "cap_low_p01": 3.02258726899384,
+   "median": 14.028747433264886,
+   "cap_high_p99": 32.03285420944559
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f717253eacc5826618d1",
+  "position": {
+    "x": 958,
+    "y": 286,
+    "z": 21000,
+    "height": 360,
+    "width": 444,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sector"
+                    }
+                  },
+                  "Property": "Sector"
+                }
+              },
+              "queryRef": "Sector.Sector",
+              "nativeQueryRef": "Sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Observed Failure Rate"
+                }
+              },
+              "queryRef": "Key Measures.Observed Failure Rate",
+              "nativeQueryRef": "Observed Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Predicted Failure Rate"
+                }
+              },
+              "queryRef": "Key Measures.Predicted Failure Rate",
+              "nativeQueryRef": "Predicted Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Risk vs Portfolio"
+                }
+              },
+              "queryRef": "Key Measures.Risk vs Portfolio",
+              "nativeQueryRef": "Risk vs Portfolio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Share of All Failures"
+                }
+              },
+              "queryRef": "Key Measures.Share of All Failures",
+              "nativeQueryRef": "Share of All Failures"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Sampled Failures"
+                }
+              },
+              "queryRef": "Key Measures.Sampled Failures",
+              "nativeQueryRef": "Sampled Failures"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"op\": \"row_number\",\n          \"as\": \"r\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"Observed Failure Rate\",\n          \"order\": \"descending\"\n        }\n      ]\n    },\n    {\n      \"filter\": \"datum.r <= 6\"\n    },\n    {\n      \"calculate\": \"104 + (datum.r - 1) * 43.5\",\n      \"as\": \"y\"\n    },\n    {\n      \"calculate\": \"({\\\"Hospitality\\\": \\\"#7a45d6\\\", \\\"Manufacturing\\\": \\\"#f0a63a\\\", \\\"Construction\\\": \\\"#6a3fc4\\\", \\\"Transport and storage\\\": \\\"#1690d0\\\", \\\"Wholesale and retail\\\": \\\"#35c3c6\\\", \\\"Business support\\\": \\\"#e2694f\\\", \\\"Arts and recreation\\\": \\\"#d2559b\\\", \\\"Other services\\\": \\\"#5b6b8c\\\", \\\"Information and communication\\\": \\\"#2f6fe0\\\", \\\"Professional services\\\": \\\"#2aa36b\\\", \\\"Health and social work\\\": \\\"#e0576a\\\", \\\"Real estate\\\": \\\"#8a7a5c\\\"})[datum.Sector] || ''#8d8d96''\",\n      \"as\": \"disc\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 15,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"''Sectors''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Highest risk''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 424\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Sector''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 58\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Failed''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 246\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Of all failures''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 356\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Vs avg''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 420\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#2c2c32\",\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y - 21.8\"\n          }\n        },\n        \"x2\": {\n          \"value\": 424\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y - 21.8\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"shape\": \"circle\",\n        \"filled\": true,\n        \"opacity\": 1,\n        \"size\": 700\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 35\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y\"\n          }\n        },\n        \"color\": {\n          \"field\": \"disc\",\n          \"type\": \"nominal\",\n          \"scale\": null\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#ffffff\",\n        \"text\": {\n          \"expr\": \"slice(datum.Sector, 0, 1)\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 35\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 13,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"replace(datum.Sector, ''Information and communication'', ''Information and comms'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 58\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 13.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Observed Failure Rate''], ''.2%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 246\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Share of All Failures''], ''.0%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 290\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#303036\",\n        \"strokeWidth\": 3.5,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 300\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"x2\": {\n          \"value\": 356\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#2fb768\",\n        \"strokeWidth\": 3.5,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 300\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"300 + 56 * min(1, datum[''Share of All Failures''] / 0.4)\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 376\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + -11\"\n          }\n        },\n        \"x2\": {\n          \"value\": 424\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 11\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"datum[''Risk vs Portfolio''] >= 1.25\",\n              \"value\": \"#3b1e20\"\n            },\n            {\n              \"test\": \"datum[''Risk vs Portfolio''] <= 0.8\",\n              \"value\": \"#17301f\"\n            }\n          ],\n          \"value\": \"#27272c\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"text\": {\n          \"expr\": \"format(datum[''Risk vs Portfolio''], ''.1f'') + ''x''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 400.0\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"datum[''Risk vs Portfolio''] >= 1.25\",\n              \"value\": \"#f07171\"\n            },\n            {\n              \"test\": \"datum[''Risk vs Portfolio''] <= 0.8\",\n              \"value\": \"#4cc684\"\n            }\n          ],\n          \"value\": \"#9d9da6\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"opacity\": 0\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + -21\"\n          }\n        },\n        \"x2\": {\n          \"value\": 424\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 21\"\n          }\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"Sector\",\n            \"title\": \"Sector\",\n            \"type\": \"nominal\"\n          },\n          {\n            \"field\": \"Observed Failure Rate\",\n            \"title\": \"Failed\",\n            \"type\": \"quantitative\",\n            \"format\": \".2%\"\n          },\n          {\n            \"field\": \"Predicted Failure Rate\",\n            \"title\": \"Predicted\",\n            \"type\": \"quantitative\",\n            \"format\": \".2%\"\n          },\n          {\n            \"field\": \"Sampled Failures\",\n            \"title\": \"Failures in sample\",\n            \"type\": \"quantitative\",\n            \"format\": \",.0f\"\n          }\n        ]\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#f3f3f6\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The six sectors with the highest failure rate, their share of all failures and their multiple of the average.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterf384c6ad2bba2b4ce55a0000",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Key Measures"
+              }
+            },
+            "Property": "Sampled Failures"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "k",
+              "Entity": "Key Measures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "k"
+                        }
+                      },
+                      "Property": "Sampled Failures"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "30L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

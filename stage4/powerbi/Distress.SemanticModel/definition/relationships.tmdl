@@ -1,0 +1,27 @@
+relationship 'Scored Companies to Sector'
+	fromColumn: 'Scored Companies'.'Sector Code'
+	toColumn: Sector.'Sector Code'
+
+relationship 'Scored Companies to Accounts Type'
+	fromColumn: 'Scored Companies'.'Accounts Code'
+	toColumn: 'Accounts Type'.'Accounts Code'
+
+relationship 'Segment Results to Sector'
+	fromColumn: 'Segment Results'.'Sector Code'
+	toColumn: Sector.'Sector Code'
+
+relationship 'Segment Results to Accounts Type'
+	fromColumn: 'Segment Results'.'Accounts Code'
+	toColumn: 'Accounts Type'.'Accounts Code'
+
+relationship 'Coverage to Sector'
+	fromColumn: Coverage.'Sector Code'
+	toColumn: Sector.'Sector Code'
+
+relationship 'Failure Trend to Sector'
+	fromColumn: 'Failure Trend'.'Sector Code'
+	toColumn: Sector.'Sector Code'
+
+relationship 'Failure Trend to Accounts Type'
+	fromColumn: 'Failure Trend'.'Accounts Code'
+	toColumn: 'Accounts Type'.'Accounts Code'

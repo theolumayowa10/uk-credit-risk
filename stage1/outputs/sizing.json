@@ -1,0 +1,97 @@
+{
+ "frame": {
+  "insolvency_status": 113244,
+  "strike_off_proposed": 386657,
+  "active": 4767259
+ },
+ "insolvency_status_detail": [
+  [
+   "Liquidation",
+   106035
+  ],
+  [
+   "In Administration",
+   3666
+  ],
+  [
+   "Live but Receiver Manager on at least one charge",
+   2133
+  ],
+  [
+   "Voluntary Arrangement",
+   592
+  ],
+  [
+   "In Administration/Administrative Receiver",
+   352
+  ],
+  [
+   "RECEIVERSHIP",
+   181
+  ],
+  [
+   "ADMINISTRATION ORDER",
+   120
+  ],
+  [
+   "ADMINISTRATIVE RECEIVER",
+   103
+  ],
+  [
+   "In Administration/Receiver Manager",
+   50
+  ],
+  [
+   "RECEIVER MANAGER / ADMINISTRATIVE RECEIVER",
+   10
+  ],
+  [
+   "VOLUNTARY ARRANGEMENT / RECEIVER MANAGER",
+   1
+  ],
+  [
+   "VOLUNTARY ARRANGEMENT / ADMINISTRATIVE RECEIVER",
+   1
+  ]
+ ],
+ "on_register_insolvent": {
+  "checked": 300,
+  "2022-12-01": {
+   "insolvent": 25,
+   "with_accounts": 23
+  },
+  "2023-12-01": {
+   "insolvent": 25,
+   "with_accounts": 20
+  },
+  "2024-12-01": {
+   "insolvent": 63,
+   "with_accounts": 54
+  },
+  "2025-12-01": {
+   "insolvent": 62,
+   "with_accounts": 50
+  },
+  "solvent_only": 42
+ },
+ "dissolved_dec25_nov26": {
+  "checked": 47760,
+  "2022-12-01": {
+   "insolvent": 259,
+   "with_accounts": 233
+  },
+  "2023-12-01": {
+   "insolvent": 443,
+   "with_accounts": 395
+  },
+  "2024-12-01": {
+   "insolvent": 404,
+   "with_accounts": 339
+  },
+  "2025-12-01": {
+   "insolvent": 21,
+   "with_accounts": 17
+  },
+  "solvent_only": 802
+ }
+}

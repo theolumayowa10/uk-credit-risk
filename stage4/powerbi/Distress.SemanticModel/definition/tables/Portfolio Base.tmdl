@@ -1,0 +1,66 @@
+/// One row of whole-portfolio figures. Row-level security does not filter it, so a sector lead can still compare with the portfolio.
+table 'Portfolio Base'
+	isHidden
+
+	/// Sampled companies scored.
+	column 'Companies Scored'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Companies Scored
+
+	/// Sampled failures scored.
+	column 'Failures Scored'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Failures Scored
+
+	/// Weighted failure rate of all scored companies.
+	column 'Portfolio Rate'
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Portfolio Rate
+
+	/// Scoring date.
+	column 'Scored On'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: Scored On
+
+	/// End of the failure window.
+	column 'Failures To'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: Failures To
+
+	/// Pre-registered cut-off.
+	column 'Base Cut-off'
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Base Cut-off
+
+	partition 'Portfolio Base' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "RYtRDoQgDAX/PUvdFGoRT9MgQkLiWgN4/93Nmvg3LzMv6vsMR0lNWtSaNsih7Fd99qm1Z92Lym2khp7gb0WP59AV1tCSxKtrzoN3bgbjGQFfiI4902SICCxaHo0d0fzQ3fiNCOdlQbY0DR8="
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"companies_scored", "failures_scored", "portfolio_failure_rate", "scored_on", "failures_to", "base_cutoff"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"companies_scored", Int64.Type}, {"failures_scored", Int64.Type}, {"portfolio_failure_rate", type number}, {"scored_on", type date}, {"failures_to", type date}, {"base_cutoff", type number}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"companies_scored", "Companies Scored"}, {"failures_scored", "Failures Scored"}, {"portfolio_failure_rate", "Portfolio Rate"}, {"scored_on", "Scored On"}, {"failures_to", "Failures To"}, {"base_cutoff", "Base Cut-off"}})
+				in
+				    Named

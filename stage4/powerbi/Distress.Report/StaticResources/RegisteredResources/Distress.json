@@ -1,0 +1,26 @@
+{
+  "name": "Distress.json",
+  "dataColors": [
+    "#18181b",
+    "#1f9a52",
+    "#c3c3c8",
+    "#9cc4bd",
+    "#c93f3f",
+    "#1f7f5c",
+    "#b4b9c2",
+    "#16191f"
+  ],
+  "foreground": "#18181b",
+  "background": "#FFFFFF",
+  "tableAccent": "#18181b",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#18181b"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#18181b"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+ "failed": {
+  "n": 600,
+  "recovered": 552,
+  "rate_ci": [
+   0.92,
+   0.8955253258705607,
+   0.9391308451941642
+  ]
+ },
+ "survivors": {
+  "n": 600,
+  "recovered": 536,
+  "rate_ci": [
+   0.8933333333333333,
+   0.8660831192390214,
+   0.9155790092184194
+  ]
+ },
+ "gap_ci": [
+  0.026666666666666727,
+  -0.006407186591255151,
+  0.059961762492161993
+ ],
+ "verdict": "PASS",
+ "why": {
+  "failed": [
+   [
+    "ok",
+    547
+   ],
+   [
+    "no_tagged_version",
+    33
+   ],
+   [
+    "ok, current assets from parts",
+    5
+   ],
+   [
+    "missing ca",
+    4
+   ],
+   [
+    "missing ca+st",
+    4
+   ],
+   [
+    "no key figures",
+    3
+   ],
+   [
+    "missing st",
+    2
+   ],
+   [
+    "missing ca+na",
+    2
+   ]
+  ],
+  "survivors": [
+   [
+    "ok",
+    501
+   ],
+   [
+    "ok, current assets from parts",
+    35
+   ],
+   [
+    "no_tagged_version",
+    35
+   ],
+   [
+    "missing ca+st",
+    13
+   ],
+   [
+    "missing ca",
+    10
+   ],
+   [
+    "missing st",
+    3
+   ],
+   [
+    "no key figures",
+    2
+   ],
+   [
+    "missing ca+na",
+    1
+   ]
+  ]
+ },
+ "draw_results": {
+  "failed": {
+   "no_insolvency": 24206,
+   "eligible": 602,
+   "not_insolvent_case": 398,
+   "starts_before_window": 86,
+   "no_eligible_accounts": 88
+  },
+  "survivors": {
+   "eligible": 600,
+   "no_eligible_accounts": 239
+  }
+ },
+ "by_accounts_type": {
+  "accounts-amended-with-accounts-type-full": {
+   "failed": [
+    0,
+    1
+   ]
+  },
+  "accounts-amended-with-accounts-type-micro-entity": {
+   "failed": [
+    0,
+    1
+   ],
+   "survivors": [
+    1,
+    1
+   ]
+  },
+  "accounts-amended-with-accounts-type-total-exemption-full": {
+   "failed": [
+    0,
+    3
+   ],
+   "survivors": [
+    2,
+    4
+   ]
+  },
+  "audit-exemption-subsiduary": {
+   "failed": [
+    0,
+    2
+   ],
+   "survivors": [
+    0,
+    5
+   ]
+  },
+  "audited-abridged": {
+   "survivors": [
+    1,
+    1
+   ]
+  },
+  "full": {
+   "failed": [
+    0,
+    8
+   ],
+   "survivors": [
+    3,
+    14
+   ]
+  },
+  "group": {
+   "failed": [
+    1,
+    7
+   ],
+   "survivors": [
+    1,
+    5
+   ]
+  },
+  "micro-entity": {
+   "failed": [
+    249,
+    260
+   ],
+   "survivors": [
+    271,
+    286
+   ]
+  },
+  "small": {
+   "failed": [
+    5,
+    8
+   ],
+   "survivors": [
+    10,
+    16
+   ]
+  },
+  "total-exemption-full": {
+   "failed": [
+    254,
+    266
+   ],
+   "survivors": [
+    220,
+    241
+   ]
+  },
+  "unaudited-abridged": {
+   "failed": [
+    43,
+    44
+   ],
+   "survivors": [
+    27,
+    27
+   ]
+  }
+ },
+ "by_filing_year": {
+  "2019": {
+   "failed": [
+    3,
+    3
+   ]
+  },
+  "2020": {
+   "failed": [
+    16,
+    17
+   ],
+   "survivors": [
+    11,
+    13
+   ]
+  },
+  "2021": {
+   "failed": [
+    50,
+    55
+   ],
+   "survivors": [
+    33,
+    35
+   ]
+  },
+  "2022": {
+   "failed": [
+    96,
+    110
+   ],
+   "survivors": [
+    88,
+    97
+   ]
+  },
+  "2023": {
+   "failed": [
+    184,
+    198
+   ],
+   "survivors": [
+    168,
+    189
+   ]
+  },
+  "2024": {
+   "failed": [
+    164,
+    175
+   ],
+   "survivors": [
+    185,
+    205
+   ]
+  },
+  "2025": {
+   "failed": [
+    39,
+    42
+   ],
+   "survivors": [
+    51,
+    61
+   ]
+  }
+ },
+ "by_ref_year": {
+  "2021": {
+   "failed": [
+    22,
+    24
+   ],
+   "survivors": [
+    22,
+    24
+   ]
+  },
+  "2022": {
+   "failed": [
+    54,
+    62
+   ],
+   "survivors": [
+    59,
+    62
+   ]
+  },
+  "2023": {
+   "failed": [
+    114,
+    124
+   ],
+   "survivors": [
+    108,
+    124
+   ]
+  },
+  "2024": {
+   "failed": [
+    209,
+    226
+   ],
+   "survivors": [
+    201,
+    226
+   ]
+  },
+  "2025": {
+   "failed": [
+    147,
+    158
+   ],
+   "survivors": [
+    141,
+    158
+   ]
+  },
+  "2026": {
+   "failed": [
+    6,
+    6
+   ],
+   "survivors": [
+    5,
+    6
+   ]
+  }
+ },
+ "months_filing_to_insolvency": {
+  "p10": 2.3,
+  "median": 8.7,
+  "p90": 17.1
+ }
+}

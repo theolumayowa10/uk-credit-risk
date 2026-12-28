@@ -1,0 +1,80 @@
+/// The pre-registered success rule and how the model did on the sealed year. Portfolio level only.
+table 'Success Tests'
+
+	/// Sort order.
+	column 'Test Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Test Order
+
+	/// Pre-registered test.
+	column Test
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Test
+
+	/// Metric used.
+	column 'What Is Measured'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: What Is Measured
+		sortByColumn: 'Test Order'
+
+	/// Test-year estimate.
+	column Estimate
+		dataType: double
+		isHidden
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: Estimate
+
+	/// Lower end of the 95% interval.
+	column Low
+		dataType: double
+		isHidden
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: Low
+
+	/// Upper end of the 95% interval.
+	column High
+		dataType: double
+		isHidden
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: High
+
+	/// Threshold fixed before the data was fetched.
+	column Needed
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Needed
+
+	/// Yes if the test passed.
+	column Held
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Held
+
+	/// Estimate with its 95% interval.
+	column 'Test-Year Result'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Test-Year Result
+
+	partition 'Success Tests' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "dZFNjhoxEIX3nMKa1SBVWuW/tr0kZBkpUqIsshoZugKtMW7UbSA5DzfhZCk3TBRplJ2f7Xrfq6pCU3kZxo5GKHyEA8XpNNJLjgcCvugPsRCk4QL7freHTNRRB3tKHYw0nVJ5KfSrLCSsGvE15tdJXCglWH1fAzZeK2ytlLaepfcqSKtNFcaglxKdg8/DhUZBuROxiMT0IrBxCD9oujuI51ocRBnEXLhcKPjYiNV2O5xymUTsOnGO6UQVKnaxz2I4s2UePsS3PxvK2/0hjq9syRGc17rFUIX2QTrttKqiDUYHq735N9WG3ZiM6hFJWlMjSf2IxFXLhYY1999P3H8ciXmpp3PcJIIvm4nGM3X3UMeRun5bWP6MfeJBV8cQHGorldJVmNZ7o4IJIBs0PqCT2NZRYOXJRtk5CD9izRHs/RrtcmH+m2IdU78ZY+mHLKY0HKnWa/S8BjNTnTaOV4WyPgRtlPbzTP5S8Y2qZ6p7ULl3C58a8S2eaRKHIdNveGLR5504csO3q0QE5KyJchHPt+vyCRxvODhrg3VgsWlResk7AR8aG5S1rZPvNzDzb1cnq4mVlX+7Blwu/gA="
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"test_order", "test", "measure_name", "estimate", "low", "high", "needed", "held", "result_text"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"test_order", Int64.Type}, {"test", type text}, {"measure_name", type text}, {"estimate", type number}, {"low", type number}, {"high", type number}, {"needed", type text}, {"held", type text}, {"result_text", type text}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"test_order", "Test Order"}, {"test", "Test"}, {"measure_name", "What Is Measured"}, {"estimate", "Estimate"}, {"low", "Low"}, {"high", "High"}, {"needed", "Needed"}, {"held", "Held"}, {"result_text", "Test-Year Result"}})
+				in
+				    Named

@@ -1,0 +1,109 @@
+{
+ "tagged_version_exists": {
+  "failed": [
+   548,
+   600
+  ],
+  "survivors": [
+   547,
+   600
+  ],
+  "gap_ci": [
+   0.0016666666666667052,
+   -0.030627250008671746,
+   0.03397680856053896
+  ]
+ },
+ "all_figures_given_tagged": {
+  "failed": [
+   529,
+   548
+  ],
+  "survivors": [
+   491,
+   547
+  ],
+  "gap_ci": [
+   0.06770506678765398,
+   0.03820820635880598,
+   0.09853295187286129
+  ]
+ },
+ "recovered_ref_date_2021_on": {
+  "failed": [
+   497,
+   541
+  ],
+  "survivors": [
+   453,
+   541
+  ],
+  "gap_ci": [
+   0.0813308687615526,
+   0.042541418527706404,
+   0.12040863800815749
+  ]
+ },
+ "tagged_ref_date_2021_on": {
+  "failed": [
+   516,
+   541
+  ],
+  "survivors": [
+   506,
+   541
+  ],
+  "gap_ci": [
+   0.01848428835489835,
+   -0.009141166101501307,
+   0.04659535310181366
+  ]
+ },
+ "registered_insolvent": {
+  "n": 200,
+  "recovered": 145,
+  "ci": [
+   0.725,
+   0.6593166058798846,
+   0.7822029971190819
+  ],
+  "tagged": 155,
+  "why": [
+   [
+    "ok",
+    145
+   ],
+   [
+    "no_tagged_version",
+    38
+   ],
+   [
+    "missing ca",
+    7
+   ],
+   [
+    "no_document_link",
+    7
+   ],
+   [
+    "missing ca+st",
+    2
+   ],
+   [
+    "no key figures",
+    1
+   ]
+  ],
+  "draw": {
+   "eligible": 203,
+   "no_eligible_accounts": 55,
+   "not_insolvent_case": 42
+  }
+ },
+ "failed_accounts_age_months": {
+  "p10": 10.6,
+  "median": 17.4,
+  "p90": 27.1
+ },
+ "ref_before_2021": 59
+}

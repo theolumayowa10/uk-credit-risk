@@ -1,0 +1,54 @@
+/// All in-scope companies on 1 December 2025, by whether they could be scored.
+table Coverage
+
+	/// Links to Sector.
+	column 'Sector Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Sector Code
+
+	/// Scored, or the reason not.
+	column 'Scoring Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scoring Status
+
+	/// Companies on the register represented.
+	column 'Covered Companies'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Covered Companies
+
+	/// Failures represented.
+	column 'Covered Failures'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Covered Failures
+
+	/// Sampled companies.
+	column 'Covered Sample'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Covered Sample
+
+	partition Coverage = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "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"
+				    }),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"sector_code", "status_name", "companies_represented", "failures_represented", "companies_sampled"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"sector_code", type text}, {"status_name", type text}, {"companies_represented", type number}, {"failures_represented", type number}, {"companies_sampled", Int64.Type}}, "en-US"),
+				    Named = Table.RenameColumns(Typed, {{"sector_code", "Sector Code"}, {"status_name", "Scoring Status"}, {"companies_represented", "Covered Companies"}, {"failures_represented", "Covered Failures"}, {"companies_sampled", "Covered Sample"}})
+				in
+				    Named

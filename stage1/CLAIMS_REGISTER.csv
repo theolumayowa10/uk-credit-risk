@@ -1,0 +1,51 @@
+id,claim,value,where_used,evidence_type,script_or_source,output_file,status
+C01,Interest cover present in non-dormant filings,"1,582 of 184,402 (0.9%)",PREREGISTRATION s6,script,stage0/scripts/s0_04_accounts_coverage.py,stage0/outputs/accounts_coverage.json,verified; lower bound (simple reader)
+C02,Working-capital shortfalls tagged as positive,"7,585 of 22,794 (33%)",PREREGISTRATION s6,script,stage0/scripts/s0_04_accounts_coverage.py,stage0/outputs/accounts_coverage.json,verified; one week of filings
+C03,Ltd/plc companies with insolvency-related status,"113,244",PREREGISTRATION s5,script,stage1/scripts/p01_sizing.py,stage1/outputs/sizing.json,verified; snapshot 26 Dec 2026
+C04,Active ltd/plc companies,"4,767,259",PREREGISTRATION s5,script,stage1/scripts/p01_sizing.py,stage1/outputs/sizing.json,verified; snapshot 26 Dec 2026
+C05,Strike-off proposed ltd/plc companies,"386,657",PREREGISTRATION s5,script,stage1/scripts/p01_sizing.py,stage1/outputs/sizing.json,verified; snapshot 26 Dec 2026
+C06,"Expected failures with accounts from 12,000 draws","about 1,700 train, 2,200 validation, 2,000 test",PREREGISTRATION s5,estimate,"stage1/scripts/p01_sizing.py (share of 300 checked x 12,000)",stage1/outputs/sizing.json,estimate; 300 companies only
+C07,"New SME loan rate, July 2026",6.61%,PREREGISTRATION s11,external,https://www.bankofengland.co.uk/statistics/money-and-credit/2026/july-2026,,rechecked 28 Dec 2026 against the quoted sentence
+C08,"Bank Rate, July 2026",3.75%,PREREGISTRATION s11,external,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/july-2026,,rechecked 28 Dec 2026 on the page itself
+C09,Unsecured creditors: cases with a payment; median where paid,"10% (266 of 2,697); 9%",PREREGISTRATION s11,external,https://www.gov.uk/government/publications/creditors-voluntary-liquidation-cvl-research-report-for-the-insolvency-service/cvl-research-report-for-the-insolvency-service,,rechecked 28 Dec 2026 against the quoted sentences; liquidations started 2017
+C10,Margin lost on a declined good borrower,2.86%,PREREGISTRATION s11,calculation,6.61 - 3.75,,calculated
+C11,Decline cut-off,3.08%,PREREGISTRATION s11,calculation,2.86 / (2.86 + 90),,calculated
+C12,Loss from a missed failure,90%,PREREGISTRATION s11,judgement,,,not sourced; tested at 40% to 100%
+C13,API trial 1 gap (inconclusive),+6.7 points (+2.5 to +10.9),REPEAT_RESULT,script,stage0b/scripts/t05_analyse.py,stage0b/outputs/trial.json,verified
+C14,API trial 2 gap (pass),+2.7 points (-0.6 to +6.0),REPEAT_RESULT,script,stage0c/scripts/r05_analyse.py,stage0c/outputs/repeat.json,verified
+C15,Scored failures: train / validation / test,"1,870 / 1,493 / 1,850",STAGE2_RESULT,script,stage2/etl/s06_build.py,stage2/outputs/checks.csv,verified
+C16,Tagged accounts files read,"39,130 of 39,130",STAGE2_RESULT,script,stage2/etl/s05_parse_accounts.py,stage2/outputs/checks.csv,verified
+C17,Failures represented by the sample (three windows),"25,790 / 25,027 / 24,915",STAGE2_RESULT,script,stage2/etl/s08_reconcile.py,stage2/outputs/reconcile.txt,verified
+C18,Official UK company insolvencies 2023 (excl. NI) / 2024 / 2025,"26,398 / 25,421 / 25,561",STAGE2_RESULT,external,Insolvency Service commentary December 2025,,"rechecked 28 Dec 2026: 25,164+1,234; 23,880+1,236+305; 23,938+1,272+351"
+C19,Weighted failure rate among scored companies,0.84% / 0.77% / 0.72%,STAGE2_RESULT,script,stage2/etl/s07_profile.py,stage2/outputs/stage2_profile.json,verified
+C20,Weighted share of in-scope company-dates that can be scored,51%,STAGE2_RESULT,script,stage2/etl/s07_profile.py,stage2/outputs/stage2_profile.json,verified
+C21,Working capital sign corrected / net assets sign corrected,6.5% / 5.3% of scored rows,STAGE2_RESULT,script,stage2/etl/s06_build.py,stage2/outputs/checks.csv,verified
+C22,Net assets equal across consecutive filings,"94.5% of 21,311 pairs",STAGE2_RESULT,script,stage2/etl/s09_cross_year_check.py,stage2/outputs/cross_year.txt,verified
+C23,Effective failures after weighting: train / validation,717 / 605,STAGE2_RESULT,script,stage2/etl/s07_profile.py,stage2/outputs/stage2_profile.json,verified
+C24,Validation AUC: boosted / logistic / no-accounts,0.818 / 0.784 / 0.675,STAGE3_PRETEST,script,stage3/code/m01_fit.py,stage3/outputs/fit_report.json,verified; validation year only
+C25,Validation saving per £100k lent,£109 (£76 to £145),STAGE3_PRETEST,script,stage3/code/m02_score.py,stage3/outputs/rehearsal_validation.json,verified; calibrated on same year
+C26,Validation AUC for companies not in training,0.761 (0.678 to 0.829),STAGE3_PRETEST,script,stage3/code/m02_score.py,stage3/outputs/rehearsal_validation.json,verified; 104 failures
+C27,Mean AUC with shuffled outcomes,0.50 for both models,STAGE3_PRETEST,script,stage3/code/m01_fit.py,stage3/outputs/fit_report.json,verified
+C28,Test AUC,0.832 (0.819 to 0.844),STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified; sealed year opened once
+C29,Test AUC gain over no-accounts benchmark,0.154 (0.139 to 0.169),STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified
+C30,Test observed over predicted / slope,1.00 / 1.03,STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified
+C31,Test saving per £100k lent,£71 (£51 to £90),STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified; depends on assumed 90% loss
+C32,Share declined / share of failures caught,4.4% / 32%,STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified
+C33,Test saving for companies not in training,£31 (-£2 to £62),STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified; interval includes zero
+C34,Failures in riskiest 10% of companies,54%,STAGE3_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.json,verified
+C35,Hospitality failure rate as multiple of portfolio,2.5x (1.67% vs 0.66%),Report page 1,script,stage4/code/p05_measures.py,stage4/data/fact_scored_company.csv,verified in SQL and in Power BI
+C36,Good borrowers declined per failure avoided,about 20 (break-even 31),Report page 3,script,stage4/code/p05_measures.py,stage4/tests/measure_check.csv,verified in SQL and in Power BI; depends on assumed 90% loss
+C37,Small manufacturing observed vs predicted,1.83% (1.43% to 2.31%) vs 1.15%,STAGE4_RESULT,script,stage4/code/p01_export.py,stage4/data/segment_result.csv,verified; model understates risk
+C38,Micro hospitality observed vs predicted,1.26% (0.98% to 1.59%) vs 1.77%,STAGE4_RESULT,script,stage4/code/p01_export.py,stage4/data/segment_result.csv,verified; model overstates risk
+C39,Share of in-scope companies scored in test year,52% by weight,Report page 2,script,stage4/code/p05_measures.py,stage4/data/coverage.csv,verified
+C40,Measure recalculation,141 comparisons and 0 mismatches,STAGE4_RESULT,script,stage4/code/p05_measures.py,stage4/tests/measure_check.csv,verified in SQL; 57 measure tests also pass in Power BI
+C41,Hospitality peak quarterly failure rate,0.95% in three months from Sep 2024 vs 0.20% for all companies,Report page 1,script,stage4/code/p08_trend.py,stage4/data/failure_trend.csv,verified; descriptive and noisy (45 sampled failures)
+C42,Cost with model split,£403 failures missed plus £119 margin given up (£522) vs £593,Report page 3,script,stage4/code/p05_measures.py,stage4/data/fact_scored_company.csv,verified in SQL and in Power BI; depends on assumed 90% loss
+C43,Headline results recalculated separately from the published data,11 measures and 11 matches,README,script,verify_results.py,stage3/outputs/test_result.json,verified 28 Dec 2026
+C44,Database rebuilt from the stored records,identical in all 10 tables,README,script,stage2/etl/s06_build.py,stage2/outputs/distress.duckdb (not published),verified 28 Dec 2026
+C45,Filings read a second time,"39,130 files, 0 differences",README,script,stage2/etl/s05_parse_accounts.py,(not published),verified 28 Dec 2026
+C46,Saving on a £100 million book,"about £71,000 a year",README,calculation,"£70.80 x 1,000",stage3/outputs/test_result.json,calculated; same loan size and 12 months assumed
+C47,Test companies that were also in training,"6,831 of 8,667 (79%)",README,calculation,"8,667 - 1,836",stage3/outputs/test_result.txt,calculated from sensitivity check 2
+C48,Strongest single clues on the validation year (AUC),employees 0.70; liabilities to assets 0.65; age of the balance sheet 0.62,README,script,stage3/code/m01_fit.py,stage3/outputs/fit_report.json,verified; validation year only
+C49,"Hospitality and all scored companies, failures per 1,000 a year",17 and 7,Dashboard headline,script,stage4/code/p05_measures.py,stage4/data/fact_scored_company.csv,verified; rounded from 16.7 and 6.6
+C50,Hidden sector with a high rate on few failures,Water and waste 1.35% on 15 failures,STAGE4_RESULT,script,stage3/code/m02_score.py,stage3/outputs/test_result.txt,verified; corrects an earlier note that named mining

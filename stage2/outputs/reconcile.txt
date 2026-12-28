@@ -1,0 +1,9 @@
+2022-12-01 all first qualifying insolvencies 25799 from  sampled
+2022-12-01 in scope 25790 from 1013 sampled
+2022-12-01 incorporated after the observation date 9 from 1 sampled
+2023-12-01 all first qualifying insolvencies 25037 from  sampled
+2023-12-01 in scope 25027 from 1346 sampled
+2023-12-01 incorporated after the observation date 9 from 1 sampled
+2024-12-01 all first qualifying insolvencies 24971 from  sampled
+2024-12-01 in scope 24915 from 1965 sampled
+2024-12-01 incorporated after the observation date 57 from 6 sampled

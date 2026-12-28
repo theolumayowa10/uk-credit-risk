@@ -1,0 +1,25 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Key Measures'
+ref table 'Scored Companies'
+ref table Sector
+ref table 'Accounts Type'
+ref table 'Segment Results'
+ref table 'Success Tests'
+ref table 'Gains Curve'
+ref table 'Sensitivity Checks'
+ref table Coverage
+ref table 'Failure Trend'
+ref table 'Portfolio Base'
+ref table 'Loss Assumption'
+ref table 'Margin Assumption'
+ref table 'Tested Cut-off'
+ref table 'Sector Access'
+
+ref role 'Portfolio view'
+ref role 'Sector lead'

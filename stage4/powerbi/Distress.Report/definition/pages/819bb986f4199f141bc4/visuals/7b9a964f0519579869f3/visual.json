@@ -1,0 +1,306 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "7b9a964f0519579869f3",
+  "position": {
+    "x": 958,
+    "y": 286,
+    "z": 16000,
+    "height": 360,
+    "width": 444,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensitivity Checks"
+                    }
+                  },
+                  "Property": "Check Order"
+                }
+              },
+              "queryRef": "Sensitivity Checks.Check Order",
+              "nativeQueryRef": "Check Order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensitivity Checks"
+                    }
+                  },
+                  "Property": "Check"
+                }
+              },
+              "queryRef": "Sensitivity Checks.Check",
+              "nativeQueryRef": "Check"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensitivity Checks"
+                    }
+                  },
+                  "Property": "AUC"
+                }
+              },
+              "queryRef": "Sensitivity Checks.AUC",
+              "nativeQueryRef": "AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensitivity Checks"
+                    }
+                  },
+                  "Property": "Saving"
+                }
+              },
+              "queryRef": "Sensitivity Checks.Saving",
+              "nativeQueryRef": "Saving"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensitivity Checks"
+                    }
+                  },
+                  "Property": "Saving Low"
+                }
+              },
+              "queryRef": "Sensitivity Checks.Saving Low",
+              "nativeQueryRef": "Saving Low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensitivity Checks"
+                    }
+                  },
+                  "Property": "Saving High"
+                }
+              },
+              "queryRef": "Sensitivity Checks.Saving High",
+              "nativeQueryRef": "Saving High"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"isValid(datum.Saving) ? 1 : 0\",\n      \"as\": \"has\"\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"row_number\",\n          \"as\": \"r\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"has\",\n          \"order\": \"descending\"\n        },\n        {\n          \"field\": \"Saving\",\n          \"order\": \"descending\"\n        }\n      ]\n    },\n    {\n      \"calculate\": \"104 + (datum.r - 1) * 43.5\",\n      \"as\": \"y\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 15,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#18181b\",\n        \"text\": {\n          \"expr\": \"''Stress checks''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Saving per £100k''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 424\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Check''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Saving''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 226\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''95% range''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 350\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Result''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 424\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#ebebee\",\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y - 21.8\"\n          }\n        },\n        \"x2\": {\n          \"value\": 424\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y - 21.8\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 13,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#18181b\",\n        \"text\": {\n          \"expr\": \"{''Only companies not in training'': ''New companies only'', ''Weights capped at 99.5th percentile'': ''Capped weights'', ''Weights capped at 100 (added check)'': ''Tighter weight cap''}[datum.Check] || datum.Check\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 13.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#18181b\",\n        \"text\": {\n          \"expr\": \"datum.has ? ''£'' + format(datum.Saving, ''.0f'') : ''n/a''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 226\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#e9e9ec\",\n        \"strokeWidth\": 3.5,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 252\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"x2\": {\n          \"value\": 350\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.has == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 3.5,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"252 + 98 * (datum[''Saving Low''] + 5) / 112\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"252 + 98 * (datum[''Saving High''] + 5) / 112\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"datum[''Saving Low''] < 0\",\n              \"value\": \"#cb4343\"\n            }\n          ],\n          \"value\": \"#1f9a52\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 364\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + -11\"\n          }\n        },\n        \"x2\": {\n          \"value\": 424\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"datum.y + 11\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"!datum.has\",\n              \"value\": \"#f5f5f6\"\n            },\n            {\n              \"test\": \"datum[''Saving Low''] < 0 && datum.has\",\n              \"value\": \"#fdecec\"\n            }\n          ],\n          \"value\": \"#e9f5ee\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"text\": {\n          \"expr\": \"!datum.has ? ''AUC only'' : datum[''Saving Low''] < 0 ? ''Unproven'' : ''Holds''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 394.0\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"datum.y + 0\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"!datum.has\",\n              \"value\": \"#77777e\"\n            },\n            {\n              \"test\": \"datum[''Saving Low''] < 0 && datum.has\",\n              \"value\": \"#cb4343\"\n            }\n          ],\n          \"value\": \"#2a8c56\"\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#18181b\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Saving with 95% interval under six checks. The interval includes zero for new companies.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Distress"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "daf59f58-bfc5-52aa-9fa9-0da9fbd912d3"
+  }
+}

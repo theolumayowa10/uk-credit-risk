@@ -1,0 +1,3 @@
+2026-12-27T21:25:20Z	m02_score.py	single pre-registered scoring of the test year
+2026-12-27T21:34:03Z	p01_export.py	reporting only, after the verdict: build the Power BI tables
+2026-12-27T22:15:32Z	p08_trend.py	reporting only, after the verdict: quarterly failure counts for the Power BI trend chart

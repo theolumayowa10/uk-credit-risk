@@ -1,0 +1,409 @@
+{
+ "columns": [
+  "CompanyName",
+  "CompanyNumber",
+  "RegAddress.CareOf",
+  "RegAddress.POBox",
+  "RegAddress.AddressLine1",
+  "RegAddress.AddressLine2",
+  "RegAddress.PostTown",
+  "RegAddress.County",
+  "RegAddress.Country",
+  "RegAddress.PostCode",
+  "CompanyCategory",
+  "CompanyStatus",
+  "CountryOfOrigin",
+  "DissolutionDate",
+  "IncorporationDate",
+  "Accounts.AccountRefDay",
+  "Accounts.AccountRefMonth",
+  "Accounts.NextDueDate",
+  "Accounts.LastMadeUpDate",
+  "Accounts.AccountCategory",
+  "Returns.NextDueDate",
+  "Returns.LastMadeUpDate",
+  "Mortgages.NumMortCharges",
+  "Mortgages.NumMortOutstanding",
+  "Mortgages.NumMortPartSatisfied",
+  "Mortgages.NumMortSatisfied",
+  "SICCode.SicText_1",
+  "SICCode.SicText_2",
+  "SICCode.SicText_3",
+  "SICCode.SicText_4",
+  "LimitedPartnerships.NumGenPartners",
+  "LimitedPartnerships.NumLimPartners",
+  "URI",
+  "PreviousName_1.CONDATE",
+  "PreviousName_1.CompanyName",
+  "PreviousName_2.CONDATE",
+  "PreviousName_2.CompanyName",
+  "PreviousName_3.CONDATE",
+  "PreviousName_3.CompanyName",
+  "PreviousName_4.CONDATE",
+  "PreviousName_4.CompanyName",
+  "PreviousName_5.CONDATE",
+  "PreviousName_5.CompanyName",
+  "PreviousName_6.CONDATE",
+  "PreviousName_6.CompanyName",
+  "PreviousName_7.CONDATE",
+  "PreviousName_7.CompanyName",
+  "PreviousName_8.CONDATE",
+  "PreviousName_8.CompanyName",
+  "PreviousName_9.CONDATE",
+  "PreviousName_9.CompanyName",
+  "PreviousName_10.CONDATE",
+  "PreviousName_10.CompanyName",
+  "ConfStmtNextDueDate",
+  "ConfStmtLastMadeUpDate"
+ ],
+ "rows": [
+  [
+   "5691666",
+   "5691666"
+  ]
+ ],
+ "status": [
+  [
+   "Active",
+   "5182043"
+  ],
+  [
+   "Active - Proposal to Strike off",
+   "394627"
+  ],
+  [
+   "Liquidation",
+   "107609"
+  ],
+  [
+   "In Administration",
+   "3746"
+  ],
+  [
+   "Live but Receiver Manager on at least one charge",
+   "2197"
+  ],
+  [
+   "Voluntary Arrangement",
+   "604"
+  ],
+  [
+   "In Administration/Administrative Receiver",
+   "369"
+  ],
+  [
+   "RECEIVERSHIP",
+   "182"
+  ],
+  [
+   "ADMINISTRATION ORDER",
+   "121"
+  ],
+  [
+   "ADMINISTRATIVE RECEIVER",
+   "104"
+  ],
+  [
+   "In Administration/Receiver Manager",
+   "51"
+  ],
+  [
+   "RECEIVER MANAGER / ADMINISTRATIVE RECEIVER",
+   "10"
+  ],
+  [
+   "None",
+   "1"
+  ],
+  [
+   "VOLUNTARY ARRANGEMENT / RECEIVER MANAGER",
+   "1"
+  ],
+  [
+   "VOLUNTARY ARRANGEMENT / ADMINISTRATIVE RECEIVER",
+   "1"
+  ]
+ ],
+ "dissolution_date_filled": [
+  [
+   "0"
+  ]
+ ],
+ "company_category": [
+  [
+   "Private Limited Company",
+   "5262723"
+  ],
+  [
+   "PRI/LTD BY GUAR/NSC (Private, limited by guarantee, no share capital)",
+   "118539"
+  ],
+  [
+   "Limited Partnership",
+   "61334"
+  ],
+  [
+   "Limited Liability Partnership",
+   "49539"
+  ],
+  [
+   "Community Interest Company",
+   "46315"
+  ],
+  [
+   "Charitable Incorporated Organisation",
+   "41523"
+  ],
+  [
+   "PRI/LBG/NSC (Private, Limited by guarantee, no share capital, use of 'Limited' exemption)",
+   "35471"
+  ],
+  [
+   "Overseas Entity",
+   "30183"
+  ],
+  [
+   "Other company type",
+   "15501"
+  ],
+  [
+   "Registered Society",
+   "10789"
+  ],
+  [
+   "Scottish Charitable Incorporated Organisation",
+   "8146"
+  ],
+  [
+   "Private Unlimited Company",
+   "4738"
+  ],
+  [
+   "Public Limited Company",
+   "4437"
+  ],
+  [
+   "Royal Charter Company",
+   "907"
+  ],
+  [
+   "Investment Company with Variable Capital",
+   "647"
+  ],
+  [
+   "United Kingdom Economic Interest Grouping",
+   "263"
+  ],
+  [
+   "Scottish Partnership",
+   "237"
+  ],
+  [
+   "Industrial and Provident Society",
+   "159"
+  ],
+  [
+   "Private Unlimited",
+   "79"
+  ],
+  [
+   "Investment Company with Variable Capital(Umbrella)",
+   "67"
+  ],
+  [
+   "Old Public Company",
+   "29"
+  ],
+  [
+   "PRIV LTD SECT. 30 (Private limited company, section 30 of the Companies Act)",
+   "15"
+  ],
+  [
+   "Investment Company with Variable Capital (Securities)",
+   "8"
+  ],
+  [
+   "United Kingdom Societas",
+   "6"
+  ],
+  [
+   "Other Company Type",
+   "3"
+  ],
+  [
+   "Protected Cell Company",
+   "3"
+  ],
+  [
+   "Further Education and Sixth Form College Corps",
+   "2"
+  ],
+  [
+   "Converted/Closed",
+   "2"
+  ],
+  [
+   "None",
+   "1"
+  ]
+ ],
+ "accounts_category": [
+  [
+   "MICRO ENTITY",
+   "1897162"
+  ],
+  [
+   "NO ACCOUNTS FILED",
+   "1429949"
+  ],
+  [
+   "TOTAL EXEMPTION FULL",
+   "1343475"
+  ],
+  [
+   "DORMANT",
+   "615693"
+  ],
+  [
+   "UNAUDITED ABRIDGED",
+   "165387"
+  ],
+  [
+   "FULL",
+   "86348"
+  ],
+  [
+   "SMALL",
+   "67344"
+  ],
+  [
+   "AUDIT EXEMPTION SUBSIDIARY",
+   "37275"
+  ],
+  [
+   "GROUP",
+   "28393"
+  ],
+  [
+   "TOTAL EXEMPTION SMALL",
+   "8721"
+  ],
+  [
+   "MEDIUM",
+   "6426"
+  ],
+  [
+   "ACCOUNTS TYPE NOT AVAILABLE",
+   "3754"
+  ],
+  [
+   "AUDITED ABRIDGED",
+   "1167"
+  ],
+  [
+   "FILING EXEMPTION SUBSIDIARY",
+   "545"
+  ],
+  [
+   "PARTIAL EXEMPTION",
+   "23"
+  ],
+  [
+   "INITIAL",
+   "3"
+  ],
+  [
+   "None",
+   "1"
+  ]
+ ],
+ "active_accounts_category": [
+  [
+   "MICRO ENTITY",
+   "1708314"
+  ],
+  [
+   "NO ACCOUNTS FILED",
+   "1322048"
+  ],
+  [
+   "TOTAL EXEMPTION FULL",
+   "1234202"
+  ],
+  [
+   "DORMANT",
+   "553880"
+  ],
+  [
+   "UNAUDITED ABRIDGED",
+   "148788"
+  ],
+  [
+   "FULL",
+   "78767"
+  ],
+  [
+   "SMALL",
+   "61965"
+  ],
+  [
+   "AUDIT EXEMPTION SUBSIDIARY",
+   "36290"
+  ],
+  [
+   "GROUP",
+   "27218"
+  ],
+  [
+   "MEDIUM",
+   "6179"
+  ],
+  [
+   "TOTAL EXEMPTION SMALL",
+   "1477"
+  ],
+  [
+   "ACCOUNTS TYPE NOT AVAILABLE",
+   "1252"
+  ],
+  [
+   "AUDITED ABRIDGED",
+   "1122"
+  ],
+  [
+   "FILING EXEMPTION SUBSIDIARY",
+   "534"
+  ],
+  [
+   "PARTIAL EXEMPTION",
+   "7"
+  ]
+ ],
+ "sic1_missing": [
+  [
+   "232315"
+  ]
+ ],
+ "incorporation_missing": [
+  [
+   "1"
+  ]
+ ],
+ "accounts_overdue_active": [
+  [
+   "55027",
+   "5182043"
+  ]
+ ],
+ "last_made_up_range": [
+  [
+   "1964-12-31 00:00:00",
+   "9998-12-31 00:00:00"
+  ]
+ ],
+ "incorporation_max": [
+  [
+   "2026-12-25 00:00:00"
+  ]
+ ]
+}

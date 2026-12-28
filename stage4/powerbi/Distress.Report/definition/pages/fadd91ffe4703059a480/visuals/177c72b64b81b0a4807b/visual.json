@@ -1,0 +1,250 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "177c72b64b81b0a4807b",
+  "position": {
+    "x": 548,
+    "y": 658,
+    "z": 23000,
+    "height": 334,
+    "width": 420,
+    "tabOrder": 23000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Good Borrowers Declined per Failure Avoided"
+                }
+              },
+              "queryRef": "Key Measures.Good Borrowers Declined per Failure Avoided",
+              "nativeQueryRef": "Good Borrowers Declined per Failure Avoided"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Break-even Ratio"
+                }
+              },
+              "queryRef": "Key Measures.Break-even Ratio",
+              "nativeQueryRef": "Break-even Ratio"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"max(datum[''Good Borrowers Declined per Failure Avoided''], datum[''Break-even Ratio'']) * 1.3\",\n      \"as\": \"end\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 15,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"''Good firms declined''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Per failure avoided''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 339.0\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"calculate\": \"sequence(0, 65)\",\n          \"as\": \"i\"\n        },\n        {\n          \"flatten\": [\n            \"i\"\n          ]\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 4,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"210.0 + 104 * sin((-2.0 + 4.0 * clamp((datum.i / 64 * datum.end) / datum.end, 0, 1)))\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"214 - 104 * cos((-2.0 + 4.0 * clamp((datum.i / 64 * datum.end) / datum.end, 0, 1)))\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"210.0 + 130 * sin((-2.0 + 4.0 * clamp((datum.i / 64 * datum.end) / datum.end, 0, 1)))\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"214 - 130 * cos((-2.0 + 4.0 * clamp((datum.i / 64 * datum.end) / datum.end, 0, 1)))\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"datum.i / 64 * datum.end <= datum[''Good Borrowers Declined per Failure Avoided'']\",\n              \"value\": \"#f3f3f6\"\n            },\n            {\n              \"test\": \"datum.i / 64 * datum.end <= datum[''Break-even Ratio'']\",\n              \"value\": \"#4c4c54\"\n            }\n          ],\n          \"value\": \"#7d3b3e\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#2fb768\",\n        \"strokeWidth\": 3.5,\n        \"strokeCap\": \"round\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"210.0 + 96 * sin((-2.0 + 4.0 * clamp((datum[''Good Borrowers Declined per Failure Avoided'']) / datum.end, 0, 1)))\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"214 - 96 * cos((-2.0 + 4.0 * clamp((datum[''Good Borrowers Declined per Failure Avoided'']) / datum.end, 0, 1)))\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"210.0 + 140 * sin((-2.0 + 4.0 * clamp((datum[''Good Borrowers Declined per Failure Avoided'']) / datum.end, 0, 1)))\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"214 - 140 * cos((-2.0 + 4.0 * clamp((datum[''Good Borrowers Declined per Failure Avoided'']) / datum.end, 0, 1)))\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 130,\n        \"opacity\": 1,\n        \"fill\": \"#1d1d21\",\n        \"stroke\": \"#2fb768\",\n        \"strokeWidth\": 3\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"210.0 + 140 * sin((-2.0 + 4.0 * clamp((datum[''Good Borrowers Declined per Failure Avoided'']) / datum.end, 0, 1)))\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"214 - 140 * cos((-2.0 + 4.0 * clamp((datum[''Good Borrowers Declined per Failure Avoided'']) / datum.end, 0, 1)))\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 40,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#f3f3f6\",\n        \"text\": {\n          \"expr\": \"format(datum[''Good Borrowers Declined per Failure Avoided''], ''.1f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 210.0\n        },\n        \"y\": {\n          \"value\": 208\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#9d9da6\",\n        \"text\": {\n          \"expr\": \"''Break-even '' + format(datum[''Break-even Ratio''], ''.1f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 210.0\n        },\n        \"y\": {\n          \"value\": 244\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#f3f3f6\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Good borrowers declined for each failure avoided, against the break-even number.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

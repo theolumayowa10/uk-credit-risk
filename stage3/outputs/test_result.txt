@@ -1,0 +1,99 @@
+TEST boosted 8667 1850
+auc                                0.8321  (0.8188 to 0.8441)
+auc_benchmark                      0.6783  (0.6648 to 0.6915)
+auc_gain                           0.1538  (0.1389 to 0.1694)
+observed_over_predicted            0.9970  (0.9469 to 1.0489)
+calibration_slope                  1.0308  (0.9735 to 1.0934)
+cost_model                       521.8832  (500.2166 to 545.6464)
+cost_benchmark                   592.6807  (576.3988 to 608.6552)
+cost_lend_to_all                 592.6807  (576.3988 to 608.6552)
+saving_vs_lend_to_all             70.7976  (50.6018 to 89.5926)
+saving_vs_benchmark               70.7976  (50.6018 to 89.5926)
+average_precision                  0.0560  (0.0469 to 0.0770)
+failures_in_riskiest_5pct          0.3564  (0.3175 to 0.3927)
+failures_in_riskiest_10pct         0.5370  (0.5072 to 0.5612)
+share_declined                     0.0436  (0.0386 to 0.0490)
+share_of_failures_declined         0.3198  (0.2976 to 0.3402)
+failure_rate_among_declined        0.0483  (0.0423 to 0.0553)
+{'A_ranks_well': True, 'B_accounts_add_value': True, 'C_risks_believable': True, 'D_saves_money': True, 'verdict': 'success'}
+
+by_accounts_type
+   {'part': 'micro', 'rows': 4403, 'failures': 742, 'observed_pct': 0.494, 'predicted_pct': 0.515, 'auc': 0.82}
+   {'part': 'small', 'rows': 4170, 'failures': 1080, 'observed_pct': 0.852, 'predicted_pct': 0.821, 'auc': 0.834}
+   {'part': 'larger', 'rows': 91, 'failures': 27, 'observed_pct': 0.907, 'predicted_pct': 1.301, 'auc': None}
+   {'part': 'other', 'rows': 3, 'failures': 1, 'observed_pct': 1.534, 'predicted_pct': 2.026, 'auc': None}
+
+by_size
+   {'part': '10k to 100k', 'rows': 3015, 'failures': 692, 'observed_pct': 0.695, 'predicted_pct': 0.704, 'auc': 0.826}
+   {'part': '100k to 1m', 'rows': 2779, 'failures': 748, 'observed_pct': 0.932, 'predicted_pct': 0.887, 'auc': 0.844}
+   {'part': 'up to 10k', 'rows': 1904, 'failures': 164, 'observed_pct': 0.232, 'predicted_pct': 0.279, 'auc': 0.714}
+   {'part': 'over 1m', 'rows': 969, 'failures': 246, 'observed_pct': 0.869, 'predicted_pct': 0.863, 'auc': 0.784}
+
+by_sector
+   {'part': 'F', 'rows': 1196, 'failures': 338, 'observed_pct': 0.974, 'predicted_pct': 0.917, 'auc': 0.793}
+   {'part': 'M', 'rows': 1168, 'failures': 177, 'observed_pct': 0.44, 'predicted_pct': 0.418, 'auc': 0.865}
+   {'part': 'G', 'rows': 1059, 'failures': 273, 'observed_pct': 0.848, 'predicted_pct': 0.781, 'auc': 0.798}
+   {'part': 'L', 'rows': 1013, 'failures': 69, 'observed_pct': 0.173, 'predicted_pct': 0.291, 'auc': 0.795}
+   {'part': 'N', 'rows': 747, 'failures': 170, 'observed_pct': 0.722, 'predicted_pct': 0.68, 'auc': 0.834}
+   {'part': 'J', 'rows': 721, 'failures': 117, 'observed_pct': 0.486, 'predicted_pct': 0.505, 'auc': 0.812}
+   {'part': 'I', 'rows': 579, 'failures': 239, 'observed_pct': 1.673, 'predicted_pct': 1.962, 'auc': 0.785}
+   {'part': 'C', 'rows': 495, 'failures': 184, 'observed_pct': 1.349, 'predicted_pct': 0.938, 'auc': 0.787}
+   {'part': 'S', 'rows': 414, 'failures': 84, 'observed_pct': 0.616, 'predicted_pct': 0.517, 'auc': 0.875}
+   {'part': 'Q', 'rows': 411, 'failures': 38, 'observed_pct': 0.241, 'predicted_pct': 0.455, 'auc': 0.791}
+   {'part': 'H', 'rows': 253, 'failures': 67, 'observed_pct': 0.891, 'predicted_pct': 0.656, 'auc': 0.819}
+   {'part': 'R', 'rows': 211, 'failures': 42, 'observed_pct': 0.639, 'predicted_pct': 0.529, 'auc': 0.675}
+   {'part': 'P', 'rows': 135, 'failures': 23, 'observed_pct': 0.481, 'predicted_pct': 0.647, 'auc': None}
+   {'part': 'T', 'rows': 100, 'failures': 2, 'observed_pct': 0.044, 'predicted_pct': 0.284, 'auc': None}
+   {'part': 'A', 'rows': 83, 'failures': 7, 'observed_pct': 0.217, 'predicted_pct': 0.694, 'auc': None}
+   {'part': 'E', 'rows': 40, 'failures': 15, 'observed_pct': 1.351, 'predicted_pct': 0.649, 'auc': None}
+   {'part': 'D', 'rows': 17, 'failures': 1, 'observed_pct': 0.136, 'predicted_pct': 0.609, 'auc': None}
+   {'part': 'O', 'rows': 14, 'failures': 2, 'observed_pct': 0.553, 'predicted_pct': 0.363, 'auc': None}
+   {'part': 'B', 'rows': 10, 'failures': 2, 'observed_pct': 0.615, 'predicted_pct': 2.315, 'auc': None}
+   {'part': 'U', 'rows': 1, 'failures': 0, 'observed_pct': 0.0, 'predicted_pct': 0.454, 'auc': None}
+
+segments
+   {'segment': 'I / small', 'rows': 273, 'failures': 132, 'observed_pct': 2.208, 'difference_points': [1.5495751861007685, 1.1004328769409641, 2.148643588040302], 'predicted_pct': 2.2, 'p_holm': 0.0, 'action': 'tighten'}
+   {'segment': 'C / small', 'rows': 269, 'failures': 117, 'observed_pct': 1.83, 'difference_points': [1.171861952003207, 0.7691336974470575, 1.6469608224057382], 'predicted_pct': 1.148, 'p_holm': 0.0, 'action': 'tighten'}
+   {'segment': 'I / micro', 'rows': 299, 'failures': 103, 'observed_pct': 1.264, 'difference_points': [0.6053052640283801, 0.32427235351632283, 0.933888512053107], 'predicted_pct': 1.77, 'p_holm': 0.001, 'action': 'tighten'}
+   {'segment': 'F / small', 'rows': 641, 'failures': 200, 'observed_pct': 1.132, 'difference_points': [0.4735744322142632, 0.29794849263157164, 0.676596324538273], 'predicted_pct': 1.131, 'p_holm': 0.0, 'action': 'tighten'}
+   {'segment': 'G / small', 'rows': 488, 'failures': 151, 'observed_pct': 1.089, 'difference_points': [0.4306413086061115, 0.23309135336480874, 0.641043921488411], 'predicted_pct': 0.942, 'p_holm': 0.0, 'action': 'tighten'}
+   {'segment': 'H / small', 'rows': 119, 'failures': 33, 'observed_pct': 0.941, 'difference_points': [0.2822707459340271, -0.05286479564859198, 0.7264324261285119], 'predicted_pct': 0.989, 'p_holm': 0.988, 'action': 'no change'}
+   {'segment': 'C / micro', 'rows': 209, 'failures': 62, 'observed_pct': 0.934, 'difference_points': [0.2751754219750819, 0.029199657315871975, 0.5983665379351569], 'predicted_pct': 0.741, 'p_holm': 0.523, 'action': 'no change'}
+   {'segment': 'N / small', 'rows': 377, 'failures': 103, 'observed_pct': 0.923, 'difference_points': [0.2640280383601874, 0.07461258635258268, 0.48802074189791095], 'predicted_pct': 0.929, 'p_holm': 0.141, 'action': 'no change'}
+   {'segment': 'H / micro', 'rows': 133, 'failures': 34, 'observed_pct': 0.848, 'difference_points': [0.18929073521322062, -0.11362174068319335, 0.5615442115206086], 'predicted_pct': 0.365, 'p_holm': 1.0, 'action': 'no change'}
+   {'segment': 'S / small', 'rows': 177, 'failures': 44, 'observed_pct': 0.84, 'difference_points': [0.18144366975287335, -0.07224787816016327, 0.49533696058223947], 'predicted_pct': 0.562, 'p_holm': 1.0, 'action': 'no change'}
+   {'segment': 'F / micro', 'rows': 546, 'failures': 132, 'observed_pct': 0.779, 'difference_points': [0.12070540567558682, -0.017060420370887057, 0.28561872048826475], 'predicted_pct': 0.698, 'p_holm': 0.834, 'action': 'no change'}
+   {'segment': 'J / small', 'rows': 281, 'failures': 65, 'observed_pct': 0.71, 'difference_points': [0.05133178964105891, -0.13927927456839492, 0.26852945526744726], 'predicted_pct': 0.64, 'p_holm': 1.0, 'action': 'no change'}
+   {'segment': 'G / micro', 'rows': 554, 'failures': 117, 'observed_pct': 0.671, 'difference_points': [0.012146245511907624, -0.12590885948565647, 0.18863512559456186], 'predicted_pct': 0.642, 'p_holm': 1.0, 'action': 'no change'}
+   {'segment': 'M / small', 'rows': 526, 'failures': 108, 'observed_pct': 0.653, 'difference_points': [-0.00534848555756931, -0.1301237816913521, 0.13798731976580625], 'predicted_pct': 0.523, 'p_holm': 1.0, 'action': 'no change'}
+   {'segment': 'N / micro', 'rows': 363, 'failures': 64, 'observed_pct': 0.525, 'difference_points': [-0.13320646839043584, -0.2655980079771475, 0.017260057574720662], 'predicted_pct': 0.443, 'p_holm': 0.545, 'action': 'no change'}
+   {'segment': 'S / micro', 'rows': 233, 'failures': 40, 'observed_pct': 0.486, 'difference_points': [-0.1729658390017025, -0.3280900723022719, 0.00283288441635205], 'predicted_pct': 0.446, 'p_holm': 0.383, 'action': 'no change'}
+   {'segment': 'J / micro', 'rows': 431, 'failures': 50, 'observed_pct': 0.341, 'difference_points': [-0.3179576393841349, -0.41112448862277146, -0.206430999938553], 'predicted_pct': 0.399, 'p_holm': 0.0, 'action': 'loosen'}
+   {'segment': 'Other', 'rows': 1571, 'failures': 177, 'observed_pct': 0.306, 'difference_points': [-0.3524388426933676, -0.40194752346273444, -0.2977013498022259], 'predicted_pct': 0.458, 'p_holm': 0.0, 'action': 'no change'}
+   {'segment': 'M / micro', 'rows': 634, 'failures': 68, 'observed_pct': 0.291, 'difference_points': [-0.36800214766265427, -0.4366051927637315, -0.29082002778898347], 'predicted_pct': 0.341, 'p_holm': 0.0, 'action': 'loosen'}
+   {'segment': 'L / small', 'rows': 543, 'failures': 50, 'observed_pct': 0.244, 'difference_points': [-0.41432312060257387, -0.4793837430846288, -0.3375285701783035], 'predicted_pct': 0.349, 'p_holm': 0.0, 'action': 'loosen'}
+
+cost_grid
+   {'loss': 0.4, 'margin': 0.015, 'cutoff': 0.036, 'share_declined': 0.034, 'saving_vs_lend_to_all': 25.315, 'saving_vs_benchmark': 25.315}
+   {'loss': 0.4, 'margin': 0.029, 'cutoff': 0.067, 'share_declined': 0.009, 'saving_vs_lend_to_all': 7.329, 'saving_vs_benchmark': 7.329}
+   {'loss': 0.4, 'margin': 0.05, 'cutoff': 0.111, 'share_declined': 0.001, 'saving_vs_lend_to_all': 2.728, 'saving_vs_benchmark': 2.728}
+   {'loss': 0.6, 'margin': 0.015, 'cutoff': 0.024, 'share_declined': 0.057, 'saving_vs_lend_to_all': 74.975, 'saving_vs_benchmark': 77.97}
+   {'loss': 0.6, 'margin': 0.029, 'cutoff': 0.045, 'share_declined': 0.021, 'saving_vs_lend_to_all': 31.487, 'saving_vs_benchmark': 31.487}
+   {'loss': 0.6, 'margin': 0.05, 'cutoff': 0.077, 'share_declined': 0.006, 'saving_vs_lend_to_all': 9.629, 'saving_vs_benchmark': 9.629}
+   {'loss': 0.75, 'margin': 0.015, 'cutoff': 0.02, 'share_declined': 0.074, 'saving_vs_lend_to_all': 126.255, 'saving_vs_benchmark': 137.337}
+   {'loss': 0.75, 'margin': 0.029, 'cutoff': 0.037, 'share_declined': 0.033, 'saving_vs_lend_to_all': 46.248, 'saving_vs_benchmark': 46.248}
+   {'loss': 0.75, 'margin': 0.05, 'cutoff': 0.062, 'share_declined': 0.01, 'saving_vs_lend_to_all': 23.448, 'saving_vs_benchmark': 23.448}
+   {'loss': 0.9, 'margin': 0.015, 'cutoff': 0.016, 'share_declined': 0.091, 'saving_vs_lend_to_all': 174.059, 'saving_vs_benchmark': 173.854}
+   {'loss': 0.9, 'margin': 0.029, 'cutoff': 0.031, 'share_declined': 0.044, 'saving_vs_lend_to_all': 70.798, 'saving_vs_benchmark': 70.798}
+   {'loss': 0.9, 'margin': 0.05, 'cutoff': 0.053, 'share_declined': 0.016, 'saving_vs_lend_to_all': 35.909, 'saving_vs_benchmark': 35.909}
+   {'loss': 1.0, 'margin': 0.015, 'cutoff': 0.015, 'share_declined': 0.103, 'saving_vs_lend_to_all': 206.985, 'saving_vs_benchmark': 198.101}
+   {'loss': 1.0, 'margin': 0.029, 'cutoff': 0.028, 'share_declined': 0.05, 'saving_vs_lend_to_all': 98.257, 'saving_vs_benchmark': 110.673}
+   {'loss': 1.0, 'margin': 0.05, 'cutoff': 0.048, 'share_declined': 0.02, 'saving_vs_lend_to_all': 46.335, 'saving_vs_benchmark': 46.335}
+
+sensitivity
+   1 without real estate {'rows': 7654, 'failures': 1781, 'auc': [0.826, 0.811, 0.838], 'auc_gain': [0.175, 0.159, 0.191], 'observed_over_predicted': [1.024, 0.971, 1.075], 'calibration_slope': [1.004, 0.941, 1.064], 'saving_vs_lend_to_all': [81.878, 59.424, 104.84], 'saving_vs_benchmark': [81.878, 59.424, 104.84]}
+   2 without companies also in training {'rows': 1836, 'failures': 331, 'auc': [0.811, 0.786, 0.837], 'auc_gain': [0.127, 0.092, 0.16], 'observed_over_predicted': [1.036, 0.928, 1.173], 'calibration_slope': [0.998, 0.877, 1.152], 'saving_vs_lend_to_all': [30.644, -1.518, 62.007], 'saving_vs_benchmark': [30.644, -1.518, 62.007]}
+   3 without strike-offs in the window {'rows': 8319, 'failures': 1850, 'auc': [0.83, 0.817, 0.841], 'auc_gain': [0.15, 0.133, 0.164], 'observed_over_predicted': [1.054, 1.0, 1.104], 'calibration_slope': [1.019, 0.956, 1.081], 'saving_vs_lend_to_all': [81.489, 58.742, 102.498], 'saving_vs_benchmark': [81.489, 58.742, 102.498]}
+   4 weights capped at the 99.5th percentile {'rows': 8667, 'failures': 1850, 'auc': [0.832, 0.819, 0.844], 'auc_gain': [0.154, 0.14, 0.17], 'observed_over_predicted': [0.997, 0.946, 1.053], 'calibration_slope': [1.031, 0.97, 1.098], 'saving_vs_lend_to_all': [70.798, 49.76, 90.64], 'saving_vs_benchmark': [70.798, 49.76, 90.64]}
+   4b weights capped at 100 (added before the test year was opened, see DEVIATIONS.md) {'rows': 8667, 'failures': 1850, 'auc': [0.824, 0.81, 0.836], 'auc_gain': [0.149, 0.135, 0.165], 'observed_over_predicted': [3.678, 3.493, 3.864], 'calibration_slope': [0.981, 0.925, 1.043], 'saving_vs_lend_to_all': [665.634, 608.97, 726.006], 'saving_vs_benchmark': [665.634, 608.97, 726.006]}
+   5 failure as liquidation only {'rows': 8667, 'failures': 1701, 'auc': [0.833, 0.819, 0.844], 'auc_gain': [0.15, 0.134, 0.167], 'observed_over_predicted': [0.917, 0.865, 0.972], 'calibration_slope': [1.03, 0.967, 1.098], 'saving_vs_lend_to_all': [54.09, 33.57, 73.795], 'saving_vs_benchmark': [54.09, 33.57, 73.795]}

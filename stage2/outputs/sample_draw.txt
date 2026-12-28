@@ -1,0 +1,2 @@
+[('active', 4767259, 10000), ('dissolved_y1', 648072, 9000), ('dissolved_y2', 652846, 9000), ('dissolved_y3', 778368, 9000), ('dissolved_y4', 792993, 9000), ('insolvency_status', 113244, 12000), ('strike_off_proposed', 386657, 3000)]
+sampled 61000 restored, left out 15424 in both sources 0

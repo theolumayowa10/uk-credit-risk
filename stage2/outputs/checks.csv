@@ -1,0 +1,48 @@
+check,level,result,detail
+DQ01 nothing left to fetch,halt,pass,complete
+DQ02 unique key: dim_company(company_key),halt,pass,0 duplicated
+DQ02 unique key: dim_company(company_number),halt,pass,0 duplicated
+DQ02 unique key: dim_sector(sector_code),halt,pass,0 duplicated
+DQ02 unique key: dim_scoring_status(status_code),halt,pass,0 duplicated
+DQ02 unique key: dim_accounts_type(accounts_type),halt,pass,0 duplicated
+DQ02 unique key: dim_observation_date(obs_key),halt,pass,0 duplicated
+"DQ02 unique key: fact_company_date(company_key, obs_key)",halt,pass,0 duplicated
+"DQ02 unique key: fact_outcome(company_key, obs_key)",halt,pass,0 duplicated
+DQ03 every fact row matches dim_company,halt,pass,0 orphans
+DQ03 every fact row matches dim_sector,halt,pass,0 orphans
+DQ03 every fact row matches dim_scoring_status,halt,pass,0 orphans
+DQ03 every fact row matches dim_accounts_type,halt,pass,0 orphans
+DQ03 every fact row matches dim_observation_date,halt,pass,0 orphans
+DQ04 each train and validation row has one outcome,halt,pass,0 unmatched
+DQ05 sample size equals planned draw in every group,halt,pass,"{'active': 10000, 'dissolved_y1': 9000, 'dissolved_y2': 9000, 'dissolved_y3': 9000, 'dissolved_y4': 9000, 'insolvency_status': 12000, 'strike_off_proposed': 3000}"
+DQ06 every accounts file matches its recorded hash,halt,pass,{'ok': 39130}
+"DQ07 tagged files that cannot be read, 1% at most",halt,pass,{'ok': 39130}
+DQ08 scored rows have the needed figures and add up,halt,pass,0 of 41420 break
+"DQ09 tagged balance sheet date differs from the register, 5% at most",halt,pass,0.01%
+"DQ10 net assets do not reconcile, 10% at most",halt,pass,4.50%
+DQ11 dates in order on scored rows,halt,pass,0
+"DQ12 qualifying insolvencies with no usable start date, 1% at most",halt,pass,65 of 11114
+"DQ13 accounts type not in the micro/small/larger list, 1% at most",halt,pass,0.01%
+"DQ14 minimum scoreable failures (1,000 train, 500 validation, 500 test)",halt,pass,"{'test': 1850, 'train': 1870, 'validation': 1493}"
+DQ15 reported: working_capital_sign_wrong,report,pass,6.50% of scored rows
+DQ15 reported: net_assets_sign_wrong,report,pass,5.26% of scored rows
+DQ15 reported: working_capital_differs,report,pass,5.56% of scored rows
+DQ15 reported: working_capital_unchecked,report,pass,0.57% of scored rows
+DQ15 reported: current_assets_from_parts,report,pass,5.12% of scored rows
+"DQ16 reported: total assets zero or below, ratios left missing",report,pass,1.31% of scored rows
+DQ17 reported: missing wc_to_ta,report,pass,1.31% of scored rows
+DQ17 reported: missing cash_to_ta,report,pass,51.27% of scored rows
+DQ17 reported: missing tl_to_ta,report,pass,1.31% of scored rows
+DQ17 reported: missing negative_net_assets,report,pass,0.00% of scored rows
+DQ17 reported: missing log_total_assets,report,pass,1.31% of scored rows
+DQ17 reported: missing log_employees,report,pass,0.84% of scored rows
+DQ17 reported: missing log_age,report,pass,0.00% of scored rows
+DQ17 reported: missing change_na_to_ta,report,pass,11.50% of scored rows
+DQ17 reported: missing months_since_balance_sheet,report,pass,0.00% of scored rows
+DQ17 reported: missing filed_late_9m,report,pass,0.00% of scored rows
+LK1 accounts filed before the observation date,halt,pass,0 breaches
+"LK2 feature code is given no status, dissolution, insolvency, group or weight",halt,pass,"inputs ['filing', 'incorporated', 'obs', 'parsed', 'sics']; forbidden columns []"
+LK3 medians and caps do not move when validation and test rows are corrupted,halt,pass,unchanged
+LK4 no failure window passes the next observation date,halt,pass,"['2023-12-01', '2024-12-01', '2025-12-01', '2026-12-01']"
+LK5 no insolvency started on or before the observation date,halt,pass,0 breaches
+LK6 no test outcome in the main database,halt,pass,0 rows

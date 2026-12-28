@@ -1,0 +1,264 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "6904b16429359fdf5320",
+  "position": {
+    "x": 958,
+    "y": 286,
+    "z": 21000,
+    "height": 360,
+    "width": 444,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loss Assumption"
+                    }
+                  },
+                  "Property": "Loss if Failed"
+                }
+              },
+              "queryRef": "Loss Assumption.Loss if Failed",
+              "nativeQueryRef": "Loss if Failed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Margin Assumption"
+                    }
+                  },
+                  "Property": "Lending Margin"
+                }
+              },
+              "queryRef": "Margin Assumption.Lending Margin",
+              "nativeQueryRef": "Lending Margin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Saving per £100k"
+                }
+              },
+              "queryRef": "Key Measures.Saving per £100k",
+              "nativeQueryRef": "Saving per £100k"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.5.0'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"op\": \"dense_rank\",\n          \"as\": \"r\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"Loss if Failed\"\n        }\n      ]\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"dense_rank\",\n          \"as\": \"c\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"Lending Margin\"\n        }\n      ]\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"max\",\n          \"field\": \"Saving per £100k\",\n          \"as\": \"most\"\n        }\n      ]\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 15,\n        \"font\": \"Segoe UI Semibold\",\n        \"color\": \"#18181b\",\n        \"text\": {\n          \"expr\": \"''Saving by loss and margin''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.r == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"format(datum[''Lending Margin''], ''.1%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"74 + (datum.c - 1) * 71 + 33\"\n          }\n        },\n        \"y\": {\n          \"value\": 66\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.c == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"format(datum[''Loss if Failed''], ''.0%'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"90 + (datum.r - 1) * 41.5 + 18\"\n          }\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"z\": 0\n          }\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 11.5,\n        \"font\": \"Segoe UI\",\n        \"color\": \"#77777e\",\n        \"text\": {\n          \"expr\": \"''Loss down, margin across''\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 424\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 7\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"74 + (datum.c - 1) * 71\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"90 + (datum.r - 1) * 41.5\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"74 + (datum.c - 1) * 71 + 66\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"90 + (datum.r - 1) * 41.5 + 36\"\n          }\n        },\n        \"color\": {\n          \"field\": \"Saving per £100k\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"range\": [\n              \"#f3f8f5\",\n              \"#2a9a5c\"\n            ],\n            \"zero\": true\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"Loss if Failed\",\n            \"title\": \"Loss if failed\",\n            \"type\": \"quantitative\",\n            \"format\": \".0%\"\n          },\n          {\n            \"field\": \"Lending Margin\",\n            \"title\": \"Margin\",\n            \"type\": \"quantitative\",\n            \"format\": \".2%\"\n          },\n          {\n            \"field\": \"Saving per £100k\",\n            \"title\": \"Saving (£)\",\n            \"type\": \"quantitative\",\n            \"format\": \",.0f\"\n          }\n        ]\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"abs(datum[''Loss if Failed''] - 0.9) < 0.001 && abs(datum[''Lending Margin''] - 0.0286) < 0.00001\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 7,\n        \"fill\": null,\n        \"stroke\": \"#18181b\",\n        \"strokeWidth\": 1.8\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"74 + (datum.c - 1) * 71\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"90 + (datum.r - 1) * 41.5\"\n          }\n        },\n        \"x2\": {\n          \"value\": {\n            \"expr\": \"74 + (datum.c - 1) * 71 + 66\"\n          }\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"90 + (datum.r - 1) * 41.5 + 36\"\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 12.5,\n        \"font\": \"Segoe UI\",\n        \"text\": {\n          \"expr\": \"''£'' + format(datum[''Saving per £100k''], '',.0f'')\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": {\n            \"expr\": \"74 + (datum.c - 1) * 71 + 33\"\n          }\n        },\n        \"y\": {\n          \"value\": {\n            \"expr\": \"90 + (datum.r - 1) * 41.5 + 18\"\n          }\n        },\n        \"color\": {\n          \"condition\": [\n            {\n              \"test\": \"datum[''Saving per £100k''] > 0.7 * datum.most\",\n              \"value\": \"#ffffff\"\n            }\n          ],\n          \"value\": \"#18181b\"\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"font\": \"Segoe UI\",\n  \"background\": \"transparent\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12.5,\n    \"color\": \"#18181b\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.1.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Saving per £100,000 lent for six loss and five margin assumptions. The base case is outlined.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
